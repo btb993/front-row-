@@ -776,6 +776,22 @@ footer .row2{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
 /* v2.2: ready-made lists, import, friends */
+.shppl{display:flex;gap:0;align-items:center}.shppl .av{margin-left:-6px;box-shadow:0 0 0 2px var(--panel)}
+.shppl.big{gap:12px;flex-wrap:wrap;margin:6px 0}.shppl.big span{display:flex;gap:6px;align-items:center}.shppl.big .av{margin:0}
+.shgrid .rc{position:relative}
+.shc.veto{opacity:.55}
+.shc.match .poster{box-shadow:0 0 0 2px #ff5d8f,0 0 20px rgba(255,93,143,.45)}
+.shmatch{position:absolute;left:6px;bottom:6px;z-index:4;background:#ff5d8f;color:#fff;font-size:11px;font-weight:700;padding:2px 7px;border-radius:99px}
+.shvotes{display:flex;flex-wrap:wrap;gap:4px;align-items:center}
+.shv{display:inline-flex;gap:2px;align-items:center;font-size:12px;padding:1px 5px 1px 1px;border-radius:99px;background:var(--bg2)}
+.shv.yes{background:color-mix(in srgb,var(--good) 25%,var(--bg2))}.shv.no{background:color-mix(in srgb,var(--accent) 25%,var(--bg2))}
+.shseen{font-size:12px;color:var(--good)}
+.shacts{display:flex;gap:4px;flex-wrap:wrap}.shacts .btn{padding:4px 9px;min-height:0}.shacts .btn.on{background:var(--gold);color:#1a1206;border-color:var(--gold)}
+.shpickc{display:grid;grid-template-columns:120px 1fr;gap:18px;align-items:center;margin-top:14px;padding:16px;border-radius:18px;border:1px solid var(--gold);background:radial-gradient(120% 140% at 0% 0%,rgba(232,183,74,.2),transparent 60%),var(--panel)}
+.shpickc h3{font-size:34px;margin:2px 0}
+.shadd{margin:10px 0 14px}
+.flists{margin-top:14px}.flists .chip{display:inline-flex;gap:6px;align-items:center}
+@media (max-width:600px){.shpickc{grid-template-columns:90px 1fr}.shpickc h3{font-size:26px}}
 .wrapcta{display:grid;grid-template-columns:auto 1fr;gap:2px 14px;align-items:center;width:100%;text-align:left;margin:0 0 14px;padding:16px 18px;border-radius:18px;border:1px solid var(--gold);background:radial-gradient(120% 140% at 0% 0%,rgba(232,183,74,.28),transparent 60%),linear-gradient(135deg,#2a0d14,#14070b);color:#f6ead2;font:inherit;cursor:pointer;box-shadow:0 0 30px rgba(232,183,74,.15)}
 .wrapcta>span{grid-row:span 2;font-size:34px}
 .wrapcta b{font-family:var(--f-display,inherit);font-size:26px;letter-spacing:.02em}
@@ -959,6 +975,7 @@ textarea.bulk{width:100%;min-height:180px;border:1px solid var(--line);border-ra
   <main id="view-discover" hidden></main>
   <main id="view-blitz" hidden></main>
   <main id="view-tv" hidden></main>
+  <main id="view-shared" hidden></main>
   <main id="view-wrap" hidden></main>
   <main id="view-friends" hidden></main>
   <main id="view-friend" hidden></main>
@@ -1806,7 +1823,8 @@ textarea.bulk{width:100%;min-height:180px;border:1px solid var(--line);border-ra
 
   function renderLists(){
     const v = $("#view-lists"), ideas = LIST_IDEAS.filter(n => !lists().some(l => norm(l.name) === norm(n)));
-    v.innerHTML = `<div class="sechead" style="margin-bottom:14px"><h2>Your lists</h2><span class="serif">Each with its own look</span></div>
+    if (U() && shr.state === "idle") loadShared();
+    v.innerHTML = `${sharedSectionHTML()}<div class="sechead" style="margin-bottom:14px"><h2>Your lists</h2><span class="serif">Each with its own look</span></div>
       <div class="lgrid">
         <button class="lnew" type="button" data-newlist><span class="plusbig">+</span><b>New list</b><span class="muted">Name it, pick a look, fill it up</span></button>
         ${lists().map(listCard).join("")}
@@ -1840,7 +1858,7 @@ textarea.bulk{width:100%;min-height:180px;border:1px solid var(--line);border-ra
             <h2 class="lname">${l.emoji ? `<span class="lemo">${esc(l.emoji)}</span>` : ""}${esc(l.name)}</h2>
             ${l.desc ? `<p class="ldesc">${esc(l.desc)}</p>` : ""}
             <div class="lstats"><span><b>${mem.length}</b> title${mem.length === 1 ? "" : "s"}</span><span><b>${left.length}</b> to watch</span><span><b>${seen.length}</b> seen</span>${hrs >= 1 ? `<span><b>${fmtH(hrs)}</b> to go</span>` : ""}</div>
-            <div class="lacts"><button class="lb1" type="button" data-addto="${esc(l.id)}">+ Add titles</button>${left.length ? `<button class="lb2" type="button" data-pickfrom="${esc(l.id)}">Pick one tonight</button>` : ""}<button class="lb2" type="button" data-editlist="${esc(l.id)}">Edit name and look</button></div>
+            <div class="lacts"><button class="lb1" type="button" data-addto="${esc(l.id)}">+ Add titles</button>${U() ? `<button class="lb2" type="button" data-sharelist="${esc(l.id)}">👥 Share with a friend</button>` : ""}${left.length ? `<button class="lb2" type="button" data-pickfrom="${esc(l.id)}">Pick one tonight</button>` : ""}<button class="lb2" type="button" data-editlist="${esc(l.id)}">Edit name and look</button></div>
           </div>
           <div class="fan big">${fanHTML(mem)}</div>
         </div>
@@ -1965,6 +1983,7 @@ textarea.bulk{width:100%;min-height:180px;border:1px solid var(--line);border-ra
       ${it?.status === "watched" && it.year && it.year <= new Date().getFullYear() ? `<button class="prow" type="button" data-relyear="${esc(it.id)}"><span class="sw">📅</span><span class="pn">Watched when it came out (${it.relInfo?.general?.length > 4 ? esc(fmtRel(it.relInfo.general)) : it.year})</span><span class="ck">${String(it.finished) === String(it.year) ? "✓" : ""}</span></button>` : ""}
       ${t.type === "tv" ? `<button class="prow" type="button" data-popstop><span class="sw">📍</span><span class="pn">${it?.status === "watching" ? `Where I stopped${it.episode ? ` (S${num(it.season) || 1} E${num(it.episode)})` : ""}` : "I've started this: pick where I stopped"}</span><span class="ck">›</span></button>${it?.status === "watching" ? `<button class="prow" type="button" data-poppause aria-pressed="${!!it.paused}"><span class="sw">⏸</span><span class="pn">On a break, continue later</span><span class="ck">${it.paused ? "✓" : ""}</span></button>` : ""}` : ""}
       <button class="prow" type="button" data-poppri aria-pressed="${!!it?.priority}"><span class="sw star">★</span><span class="pn">Must see</span><span class="ck">${it?.priority ? "✓" : ""}</span></button>
+      ${shr.lists.length ? `<div><span class="lbl">Shared lists</span><div class="plist">${shr.lists.map(l => { const on = (l.data?.items || []).some(x => x.k === shKey(t)); return `<button class="prow" type="button" data-popshared="${esc(l.id)}" aria-pressed="${on}"><span class="sw lban ls ls-${esc(l.data?.style || "velvet")}"></span><span class="pn">👥 ${esc(l.data?.name || "Shared")}</span><span class="ck">${on ? "✓" : ""}</span></button>`; }).join("")}</div></div>` : ""}
       <div><span class="lbl">Lists</span><div class="plist">${lists().map(l => { const on = (it?.lists || []).includes(l.id); return `<button class="prow" type="button" data-poplist="${esc(l.id)}" aria-pressed="${on}"><span class="sw lban ls ls-${styleOf(l)}"></span><span class="pn">${l.emoji ? esc(l.emoji) + " " : ""}${esc(l.name)}</span><span class="ck">${on ? "✓" : ""}</span></button>`; }).join("")}</div>
         <form class="popnew" id="popnew"><input placeholder="New list…" maxlength="60" aria-label="New list name"><button class="btn small" type="submit">Create</button></form></div>
       <div class="popf">${it ? `<button class="btn small" type="button" data-open="${esc(it.id)}">Open details</button><button class="btn small" type="button" data-chposter="${esc(it.id)}">Change poster</button>` : `<button class="btn small" type="button" data-preview="${esc(pop.key)}">More details</button>`}</div></div>`;
@@ -3317,12 +3336,28 @@ textarea.bulk{width:100%;min-height:180px;border:1px solid var(--line);border-ra
       soc.outgoing = (rel || []).filter(r => r.status === "pending" && r.requester === uid).map(r => P[r.addressee]).filter(Boolean);
       const fids = soc.friends.map(f => f.user_id);
       if (fids.length) { const { data: sh } = await C().from("fr_shelves").select("user_id, data, updated_at").in("user_id", fids); soc.shelves = Object.fromEntries((sh || []).map(s => [s.user_id, s.data])); }
-      soc.state = "ready"; soc.at = Date.now();
+      soc.state = "ready"; soc.at = Date.now(); loadShared();
+      if (soc.incoming.length && !loadSocial.told) { loadSocial.told = 1; toast(`${soc.incoming.map(f => "@" + f.handle).join(", ")} wants to be friends. Accept on the Friends page.`); }
+      setTimeout(joinFlow, 300);
       const dot = $(".nav [data-go='friends']"); if (dot) dot.classList.toggle("hasnew", soc.incoming.length > 0);
       publishShelf();
     } catch (e) { soc.state = isMissing(e) ? "setup" : "error"; soc.err = e?.message || "Something went wrong."; }
     clearTimeout(slow);
     if (view === "friends") renderFriends(); else if (view === "friend") renderFriend(); else if (view === "home") renderHome();
+  }
+  async function joinFlow(){
+    const h = lsGet("front-row-join", ""); if (!h) return;
+    if (!C() || !window.supabase?.createClient) return;
+    if (!U()) { if (!joinFlow.waited) { joinFlow.waited = 1; setTimeout(joinFlow, 2500); return; } if (!$("#sync-panel")) sync.openJoin(h); return; }
+    if (soc.state !== "ready") { if (soc.state === "idle" || soc.state === "signedout") loadSocial(true); return; }
+    lsSet("front-row-join", "");
+    if (h === soc.me?.handle) return;
+    const { data: p } = await C().from("sp_profiles").select("user_id, handle, name").eq("handle", h).maybeSingle();
+    if (!p) return toast(`Couldn't find @${h}. Search for them on the Friends page.`);
+    if (soc.friends.some(f => f.user_id === p.user_id)) return toast(`You and ${p.name || "@" + p.handle} are friends.`);
+    if (soc.incoming.some(f => f.user_id === p.user_id)) await C().from("sp_friends").update({ status: "accepted" }).eq("requester", p.user_id).eq("addressee", U().id);
+    else await C().from("sp_friends").insert({ requester: U().id, addressee: p.user_id });
+    toast(`Friend request sent to ${p.name || "@" + p.handle}. Once they accept, their lists show up under Lists and Friends.`); loadSocial(true);
   }
   async function autoProfile(){
     const u = U(), md = u.user_metadata || {}, mail = String(u.email || "").split("@")[0];
@@ -3406,7 +3441,7 @@ textarea.bulk{width:100%;min-height:180px;border:1px solid var(--line);border-ra
     const v = $("#view-friend"), f = soc.friends.find(x => x.user_id === fv.id), sh = soc.shelves[fv.id];
     if (!f) { v.innerHTML = `<button class="back" type="button" data-go="friends">← Friends</button><p class="status">Not found.</p>`; return; }
     const its = sh?.items || [], tm = tasteMatch(sh);
-    const tabs = [["watching", "Watching"], ["want", "Watchlist"], ["watched", "Seen"], ["fav", "Favourites"], ["lists", "Lists"], ["common", "In common"]];
+    const tabs = [["together", "💞 Together"], ["watching", "Watching"], ["want", "Watchlist"], ["watched", "Seen"], ["fav", "Favourites"], ["lists", "Lists"], ["common", "In common"]];
     const mineKeys = new Set(items().map(x => x.wikidata || x.imdbId || norm(x.title)));
     let shown = [];
     if (fv.tab === "fav") shown = its.filter(x => x.f || x.r >= 4.5);
@@ -3417,13 +3452,13 @@ textarea.bulk{width:100%;min-height:180px;border:1px solid var(--line);border-ra
       return `<div class="rc">${posterHTML(r, { tag: "button", attrs: `type="button" class="pb" data-fitem="${esc(f.user_id)}" data-k="${k}"`, extra: x.r ? `<span class="stub"><span>${esc(f.name?.split(" ")[0] || "")}</span><span class="st">${starTxt(x.r)}</span></span>` : "" })}
         <span class="t">${esc(x.t)}</span><span class="f"><span>${esc([x.y, x.ty === "t" ? (x.st === "watching" && x.s ? `S${x.s} E${x.e}` : "Series") : "Film"].filter(Boolean).join(" · "))}</span></span>
         <div class="acts">${have ? `<button class="have" type="button" data-open="${esc(have.id)}">✓ ${esc(STATUS[have.status])}${have.rating ? " " + starTxt(have.rating) : ""}</button>` : `<button class="btn small primary" type="button" data-fadd="${esc(f.user_id)}" data-k="${k}" data-st="want">+ Watchlist</button><button class="btn small seenb" type="button" data-fadd="${esc(f.user_id)}" data-k="${k}" data-st="watched">✓ Seen</button>`}</div></div>`; };
-    const listsHTML = () => (sh?.lists || []).map(l => { const mem = its.filter(x => (x.l || []).includes(l.id)); return `<div class="flist"><div class="lban ls ls-${esc(l.style)}" style="border-radius:14px;padding:16px"><span class="lname" style="font-size:calc(28px * var(--lfs))">${l.emoji ? `<span class="lemo">${esc(l.emoji)}</span>` : ""}${esc(l.name)}</span></div>${mem.length ? `<div class="rgrid" style="margin-top:10px">${mem.map(card).join("")}</div>` : `<p class="note">Empty</p>`}</div>`; }).join("") || `<p class="status">No lists yet.</p>`;
+    const listsHTML = () => (sh?.lists || []).map(l => { const mem = its.filter(x => (x.l || []).includes(l.id)); return `<div class="flist" id="fl-${esc(l.id)}"><div class="lban ls ls-${esc(l.style)}" style="border-radius:14px;padding:16px"><span class="lname" style="font-size:calc(28px * var(--lfs))">${l.emoji ? `<span class="lemo">${esc(l.emoji)}</span>` : ""}${esc(l.name)}</span></div>${mem.length ? `<div class="rgrid" style="margin-top:10px">${mem.map(card).join("")}</div>` : `<p class="note">Empty</p>`}</div>`; }).join("") || `<p class="status">No lists yet.</p>`;
     v.innerHTML = `<button class="back" type="button" data-go="friends">← Friends</button>
       <div class="mecard big">${avatar(f, 72)}<div><h2 style="font-size:40px">${esc(f.name || f.handle)}</h2><span class="muted">@${esc(f.handle)}${sh?.persona ? ` · ${esc(sh.persona)}` : ""}</span>
         ${sh ? `<div class="lstats" style="color:var(--ink);text-shadow:none;margin-top:6px"><span><b>${sh.stats?.films || 0}</b> films</span><span><b>${sh.stats?.shows || 0}</b> shows</span><span><b>${(sh.stats?.eps || 0).toLocaleString()}</b> episodes</span><span><b>${sh.stats?.hours || 0} h</b> watched</span>${tm.pct != null ? `<span><b>${tm.pct}%</b> taste match</span>` : ""}<span><b>${tm.both}</b> seen by both</span></div>` : `<p class="note">${esc(f.name || "They")} hasn't opened Front Row yet. Nudge them!</p>`}</div>
         <button class="btn small ghost danger" type="button" data-socunfriend="${esc(f.user_id)}">Remove friend</button></div>
       ${sh ? `<div class="bigtabs" role="tablist" style="margin-top:16px">${tabs.map(([k, t]) => `<button type="button" role="tab" data-ftab="${k}" aria-selected="${fv.tab === k}">${t}</button>`).join("")}</div>
-        ${fv.tab === "lists" ? listsHTML() : shown.length ? `<div class="rgrid">${shown.slice(0, 200).map(card).join("")}</div>` : `<p class="status">Nothing here yet.</p>`}` : ""}`;
+        ${fv.tab === "together" ? togetherHTML(f) : fv.tab === "lists" ? listsHTML() : shown.length ? `<div class="rgrid">${shown.slice(0, 200).map(card).join("")}</div>` : `<p class="status">Nothing here yet.</p>`}` : ""}`;
   }
   function friendItem(fid, k){ const its = soc.shelves[fid]?.items || []; return its.find(x => (x.q || x.i || x.t) === k); }
   function homeFriendsHTML(){
@@ -3498,6 +3533,123 @@ textarea.bulk{width:100%;min-height:180px;border:1px solid var(--line);border-ra
     if (seen) { out.epsSeen = seen; out.watchedEps = seen.length; } else { delete out.epsSeen; out.watchedEps = null; }
     upsert(out, `${out.title}: ${e ? `stopped at S${s} E${e}` : "not started yet"}${stp.paused ? " · on a break" : ""}`, true);
     closeModal(); stp = null;
+  }
+
+  // ================= shared lists: lists you and friends fill in together, vote on and pick from =================
+  let shr = { lists: [], state: "idle", at: 0, err: "" }, shv = { id: "", tab: "all", q: "", res: null, searching: false, pick: null, addMine: false };
+  const meId = () => U()?.id;
+  const ppl = () => { const m = {}; if (soc.me) m[soc.me.user_id] = soc.me; soc.friends.forEach(f => { m[f.user_id] = f; }); return m; };
+  const nameOf = u => { const p = ppl()[u]; return u === meId() ? "You" : (p?.name || "").split(" ")[0] || (p ? "@" + p.handle : "A friend"); };
+  async function loadShared(){
+    if (!C() || !U()) return;
+    const { data, error } = await C().from("fr_shared").select("id, owner, members, data, updated_at").order("updated_at", { ascending: false });
+    if (error) { shr.state = isMissing(error) ? "setup" : "error"; shr.err = error.message; } else { shr.lists = data || []; shr.state = "ready"; }
+    shr.at = Date.now();
+    if (view === "lists") renderLists(); else if (view === "shared") renderShared(); else if (view === "friend") renderFriend();
+  }
+  const shKey = x => x.wikidata || x.q || x.imdbId || x.i || ("t:" + norm(x.title || x.t || "") + ":" + (x.year || x.y || ""));
+  const shItem = x => ({ k: shKey(x), t: x.title, ty: x.type === "tv" ? "t" : "m", y: x.year || 0, p: x.poster && !String(x.poster).startsWith("data:") ? x.poster : "", i: x.imdbId || "", q: x.wikidata || "", g: (x.genres || []).slice(0, 3), c: x.creator || "", by: meId(), at: Date.now(), v: { [meId()]: 1 }, w: {} });
+  const shMembers = l => [l.owner, ...(l.members || [])].filter((v, i, a) => v && a.indexOf(v) === i);
+  async function shMutate(id, fn, msg){
+    const { data: row, error } = await C().from("fr_shared").select("id, owner, members, data, updated_at").eq("id", id).maybeSingle();
+    if (error || !row) { toast(error?.message || "That shared list is gone"); return loadShared(); }
+    const d = fn(JSON.parse(JSON.stringify(row.data || {})), row); if (!d) return;
+    d.items = d.items || [];
+    const now = new Date().toISOString();
+    const { error: e2 } = await C().from("fr_shared").update({ data: d, updated_at: now }).eq("id", id);
+    if (e2) return toast(e2.message);
+    row.data = d; row.updated_at = now; shr.lists = [row, ...shr.lists.filter(l => l.id !== id)];
+    if (msg) toast(msg);
+    if (view === "shared") renderShared(); else if (view === "lists") renderLists(); else if (view === "friend") renderFriend();
+    if (pop) renderPop();
+  }
+  async function createShared(name, style, members, its){
+    const { data, error } = await C().from("fr_shared").insert({ owner: meId(), members, data: { name, style, items: its || [] } }).select("id, owner, members, data, updated_at").maybeSingle();
+    if (error) { if (isMissing(error)) { shr.state = "setup"; toast("Shared lists need a one-time setup first. It's on the Lists page."); go("lists"); } else toast(error.message); return null; }
+    shr.lists.unshift(data); return data;
+  }
+  function shCard(l){
+    const its = l.data?.items || [], mem = shMembers(l), P = ppl(), left = its.filter(x => !Object.keys(x.w || {}).length).length;
+    return `<div class="lcard"><button class="lban ls ls-${esc(l.data?.style || "velvet")}" type="button" data-openshared="${esc(l.id)}" aria-label="Open ${esc(l.data?.name || "shared list")}">
+        <span class="fan">${fanHTML(its.map(fromShelf))}</span><span class="lname">${esc(l.data?.name || "Shared list")}</span></button>
+      <div class="lbody"><span class="muted">${its.length ? `${its.length} title${its.length === 1 ? "" : "s"} · ${left} to watch` : "Empty so far"}</span><span class="shppl">${mem.map(u => avatar(P[u] || { handle: "?" }, 24)).join("")}</span></div></div>`;
+  }
+  function sharedSectionHTML(){
+    const head = `<div class="sechead" style="margin:4px 0 12px"><h3 style="font-size:28px">👥 Shared with friends</h3><span class="serif">Lists you fill in, vote on and pick from together</span></div>`;
+    if (!U()) return `<div class="panel" style="margin-bottom:18px">${head}<p class="note" style="margin:0">Sign in, add a friend, and you can make lists together. <button class="linkbtn" type="button" data-go="friends">Go to Friends →</button></p></div>`;
+    if (shr.state === "setup") return `<div class="panel" style="margin-bottom:18px">${head}<p class="note" style="margin:0">Shared lists need one small addition to your database (one time):</p>
+      <ol class="steps"><li><button class="btn small" type="button" data-copyshared>Copy the shared lists setup</button></li><li><a class="btn small" href="https://supabase.com/dashboard/project/${esc(sync.ref)}/sql/new" target="_blank" rel="noopener">Open the Supabase SQL editor ↗</a></li><li>Paste, press <b>Run</b>: it should say "Success. No rows returned".</li><li><button class="btn primary small" type="button" data-shretry>Check again</button></li></ol></div>`;
+    const fl = soc.friends.flatMap(f => (soc.shelves[f.user_id]?.lists || []).map(l => ({ f, l, n: (soc.shelves[f.user_id]?.items || []).filter(x => (x.l || []).includes(l.id)).length }))).filter(x => x.n);
+    return `<div style="margin-bottom:22px">${head}
+      <div class="lgrid">${soc.friends.length ? `<button class="lnew" type="button" data-newshared><span class="plusbig">+</span><b>New shared list</b><span class="muted">Pick who it's with, then both of you add, vote and pick</span></button>` : `<button class="lnew" type="button" data-go="friends"><span class="plusbig">👋</span><b>Add a friend first</b><span class="muted">Then make lists together</span></button>`}${shr.lists.map(shCard).join("")}</div>
+      ${fl.length ? `<div class="flists"><span class="lbl">Your friends' lists</span><div class="chips">${fl.map(({ f, l, n }) => `<button class="chip" type="button" data-flist="${esc(f.user_id)}" data-lid="${esc(l.id)}">${avatar(f, 18)} ${esc(l.emoji ? l.emoji + " " : "")}${esc(l.name)} <small>${n}</small></button>`).join("")}</div></div>` : ""}
+    </div>`;
+  }
+  // ---------- one shared list ----------
+  function renderShared(){
+    const v = $("#view-shared"), l = shr.lists.find(x => x.id === shv.id);
+    if (!l) { v.innerHTML = `<button class="back" type="button" data-go="lists">← All lists</button><p class="status">${shr.state === "ready" ? "That list isn't shared with you any more." : `<span class="dots">Loading</span>`}</p>`; if (shr.state !== "ready") loadShared(); return; }
+    const d = l.data || {}, its = d.items || [], mem = shMembers(l), P = ppl(), me = meId(), st = d.style || "velvet";
+    const seen = x => Object.keys(x.w || {}).length > 0, liked = x => mem.every(u => x.v?.[u] === 1), vetoed = x => mem.some(u => x.v?.[u] === -1);
+    const open = its.filter(x => !seen(x)), both = open.filter(liked), mine = open.filter(x => x.v?.[me] === undefined);
+    const tabs = [["all", "To watch", open.length], ["both", "💞 We all want", both.length], ["vote", "Needs your vote", mine.length], ["seen", "Watched", its.length - open.length]];
+    const shown = (shv.tab === "both" ? both : shv.tab === "vote" ? mine : shv.tab === "seen" ? its.filter(seen) : open).slice().sort((a, b) => (liked(b) - liked(a)) || (vetoed(a) - vetoed(b)) || (b.at || 0) - (a.at || 0));
+    const card = x => { const r = fromShelf(x), k = esc(x.k), my = x.v?.[me];
+      return `<div class="rc shc${vetoed(x) ? " veto" : ""}${liked(x) && mem.length > 1 ? " match" : ""}">${posterHTML(r, { tag: "button", attrs: `type="button" class="pb" data-shopen="${k}"`, extra: liked(x) && mem.length > 1 ? `<span class="shmatch">💞 Match</span>` : "" })}
+        <span class="t">${esc(x.t)}</span><span class="f"><span>${esc([x.y, x.ty === "t" ? "Series" : "Film"].filter(Boolean).join(" · "))} · added by ${esc(nameOf(x.by))}</span></span>
+        <span class="shvotes">${mem.map(u => { const vv = x.v?.[u]; return `<span class="shv ${vv === 1 ? "yes" : vv === -1 ? "no" : ""}" title="${esc(nameOf(u))}: ${vv === 1 ? "wants to watch" : vv === -1 ? "not for them" : "hasn't voted"}">${avatar(P[u] || { handle: "?" }, 20)}${vv === 1 ? "👍" : vv === -1 ? "👎" : "·"}</span>`; }).join("")}${seen(x) ? `<span class="shseen">✓ ${esc(Object.keys(x.w).map(nameOf).join(", "))}</span>` : ""}</span>
+        <div class="shacts">${seen(x) ? (x.w?.[me] ? "" : `<button class="btn small" type="button" data-shsaw="${k}">✓ I saw it too</button>`) : `<button class="btn small${my === 1 ? " on" : ""}" type="button" data-shvote="1" data-k="${k}" title="I want to watch this" aria-label="Want to watch">👍</button><button class="btn small${my === -1 ? " on" : ""}" type="button" data-shvote="-1" data-k="${k}" title="Not for me" aria-label="Not for me">👎</button><button class="btn small good" type="button" data-shwatched="${k}" title="We watched it" aria-label="Watched">✓</button>`}<button class="btn small ghost" type="button" data-shdel="${k}" title="Remove from this list" aria-label="Remove">✕</button></div></div>`; };
+    const mineWant = items().filter(x => x.status === "want" && !its.some(y => y.k === shKey(x)));
+    let adder = "";
+    if (shv.addMine) adder = `<div class="panel shadd"><div class="sechead"><h3 style="font-size:22px">From your watchlist</h3><button class="linkbtn" type="button" data-shaddmine>Done</button></div>${mineWant.length ? `<div class="rgrid">${mineWant.slice(0, 120).map(x => `<div class="rc">${posterHTML(x)}<span class="t">${esc(x.title)}</span><div class="acts" style="grid-template-columns:1fr"><button class="btn small primary" type="button" data-shaddit="${esc(x.id)}">+ Add</button></div></div>`).join("")}</div>` : `<p class="note">Everything on your watchlist is already here.</p>`}</div>`;
+    else if (shv.res) adder = `<div class="panel shadd"><div class="sechead"><h3 style="font-size:22px">Results</h3><button class="linkbtn" type="button" data-shclear>Close</button></div>${shv.searching ? `<p class="status"><span class="dots">Looking</span></p>` : shv.res.length ? `<div class="rgrid">${shv.res.slice(0, 24).map((r, i) => { const inl = its.some(y => y.k === shKey(r)); return `<div class="rc">${posterHTML(r)}<span class="t">${esc(r.title)}</span><span class="f"><span>${esc([r.year, r.type === "tv" ? "Series" : "Film"].filter(Boolean).join(" · "))}</span></span><div class="acts" style="grid-template-columns:1fr">${inl ? `<span class="have">✓ On the list</span>` : `<button class="btn small primary" type="button" data-shaddres="${i}">+ Add</button>`}</div></div>`; }).join("")}</div>` : `<p class="note">Nothing found.</p>`}</div>`;
+    v.innerHTML = `<button class="back" type="button" data-go="lists">← All lists</button>
+      <section class="lhero lban ls ls-${esc(st)}"><div class="lhin"><div class="lhtext">
+        <span class="lkick">Shared list</span><h2 class="lname">${esc(d.name || "Shared list")}</h2>
+        <div class="shppl big">${mem.map(u => `<span>${avatar(P[u] || { handle: "?" }, 30)}<b>${esc(nameOf(u))}</b></span>`).join("")}</div>
+        <div class="lstats"><span><b>${its.length}</b> titles</span><span><b>${open.length}</b> to watch</span>${mem.length > 1 ? `<span><b>${both.length}</b> matches</span>` : ""}</div>
+        <div class="lacts">${open.length ? `<button class="lb1" type="button" data-shpick>🎲 Pick for tonight</button>` : ""}<button class="lb2" type="button" data-shaddmine>+ From my watchlist</button>${l.owner === me ? `<button class="lb2" type="button" data-shedit>Edit</button>` : ""}</div>
+      </div><div class="fan big">${fanHTML(its.map(fromShelf))}</div></div></section>
+      ${shv.pick ? (() => { const x = its.find(y => y.k === shv.pick); return x ? `<div class="shpickc">${posterHTML(fromShelf(x), { tag: "button", attrs: `type="button" data-shopen="${esc(x.k)}"` })}<div><span class="lkick">Tonight's pick</span><h3>${esc(x.t)}</h3><p class="note">${esc([x.y, x.ty === "t" ? "Series" : "Film", (x.g || []).map(gName).join(", ")].filter(Boolean).join(" · "))}${liked(x) && mem.length > 1 ? " · 💞 you all want it" : ""}</p><div class="qa"><button class="btn gold" type="button" data-shwatched="${esc(x.k)}">✓ We watched it</button><button class="btn" type="button" data-shpick>Pick again</button><button class="linkbtn" type="button" data-shnopick>Close</button></div></div></div>` : ""; })() : ""}
+      <form class="ppq" id="sh-form" style="margin:14px 0"><input id="sh-q" value="${esc(shv.q)}" placeholder="Add a film or show to this list…" autocomplete="off"><button class="btn primary" type="submit">Find</button></form>
+      ${adder}
+      <div class="tgtabs">${tabs.map(([k, t, n]) => `<button type="button" data-shtab="${k}" aria-pressed="${shv.tab === k}">${t}<small>${n}</small></button>`).join("")}</div>
+      ${shown.length ? `<div class="rgrid shgrid">${shown.map(card).join("")}</div>` : `<p class="status">${shv.tab === "both" ? "No matches yet. Vote 👍 on what you want to see: when everyone has, it shows up here." : shv.tab === "vote" ? "You've voted on everything." : its.length ? "Nothing here." : "Empty so far. Search above, or add from your watchlist."}</p>`}`;
+  }
+  async function shSearch(q){
+    shv.q = q; shv.searching = true; shv.res = []; shv.addMine = false; renderShared();
+    const local = POOL ? [...poolSearch(q, "movie").slice(0, 8), ...poolSearch(q, "tv").slice(0, 6)] : [];
+    shv.res = local; shv.searching = !local.length; renderShared();
+    try { const out = await searchAll(q); const seen = new Set(shv.res.map(shKey)); shv.res = [...shv.res, ...out.items.filter(x => !seen.has(shKey(x)))]; } catch {}
+    shv.searching = false; if (view === "shared") renderShared();
+  }
+  // ---------- new shared list ----------
+  let nsh = null;
+  function openNewShared(friendId, fromList){
+    const l = fromList ? listById(fromList) : null;
+    nsh = { name: l?.name || "", style: l ? styleOf(l) : "romance", who: new Set(friendId ? [friendId] : soc.friends.length === 1 ? [soc.friends[0].user_id] : []), from: fromList || "", move: true };
+    renderNewShared(); document.addEventListener("keydown", escClose);
+  }
+  function renderNewShared(){
+    const fromL = nsh.from ? listById(nsh.from) : null;
+    $("#modal-root").innerHTML = `<div class="scrim" data-scrim><div class="modal narrow" role="dialog" aria-modal="true" aria-label="New shared list">
+      <button class="x" type="button" id="x-btn" aria-label="Close">×</button><div class="mbody">
+      <div class="sechead" style="padding-right:40px"><h3 style="font-size:30px">${fromL ? `Share “${esc(fromL.name)}”` : "New shared list"}</h3></div>
+      <label class="lbl" for="nsh-name">Name</label><input id="nsh-name" class="filterq" style="width:100%" maxlength="60" value="${esc(nsh.name)}" placeholder="e.g. Our movie nights">
+      <span class="lbl">With</span>${soc.friends.length ? `<div class="chips">${soc.friends.map(f => `<button class="chip" type="button" data-nshwho="${esc(f.user_id)}" aria-pressed="${nsh.who.has(f.user_id)}">${avatar(f, 18)} ${esc(f.name || f.handle)}</button>`).join("")}</div>` : `<p class="note">Add a friend first, on the Friends page.</p>`}
+      <span class="lbl">Look</span><div class="chips">${LSTYLES.map(([k, t]) => `<button class="chip" type="button" data-nshstyle="${k}" aria-pressed="${nsh.style === k}">${esc(t)}</button>`).join("")}</div>
+      ${fromL ? `<label style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="nsh-move" ${nsh.move ? "checked" : ""}> Turn my list into this shared one (the titles stay in your library)</label>` : ""}
+      <button class="btn gold" type="button" data-nshgo ${nsh.who.size ? "" : "disabled"}>Create shared list</button></div></div></div>`;
+  }
+  // ---------- watching together with one friend ----------
+  function togetherHTML(f){
+    const sh = soc.shelves[f.user_id], theirs = (sh?.items || []).filter(x => x.st === "want"), mineK = new Map(items().filter(x => x.status === "want").map(x => [shKey(x), x]));
+    const both = theirs.filter(x => mineK.has(shKey(x)));
+    const lists = shr.lists.filter(l => shMembers(l).includes(f.user_id));
+    return `<div class="panel"><div class="sechead"><h3>Shared lists with ${esc(f.name?.split(" ")[0] || "@" + f.handle)}</h3><button class="btn small gold" type="button" data-newshared="${esc(f.user_id)}">+ New shared list</button></div>
+        ${lists.length ? `<div class="lgrid">${lists.map(shCard).join("")}</div>` : `<p class="note" style="margin:0">${shr.state === "setup" ? `Shared lists need a one-time setup: <button class="linkbtn" type="button" data-go="lists">see the Lists page</button>.` : "None yet. Make one, add films and shows, vote 👍 or 👎 together, and let the app pick for tonight."}</p>`}</div>
+      <div class="panel" style="margin-top:14px"><div class="sechead"><h3>💞 You both want to watch</h3>${both.length ? `<button class="btn small" type="button" data-togpick="${esc(f.user_id)}">🎲 Pick one</button>` : ""}</div>
+        ${both.length ? `<div class="rgrid">${both.map(x => { const it = mineK.get(shKey(x)); return `<div class="rc">${posterHTML(it, { tag: "button", attrs: `type="button" class="pb" data-open="${esc(it.id)}"` })}<span class="t">${esc(x.t)}</span></div>`; }).join("")}</div>` : `<p class="note" style="margin:0">Nothing on both your watchlists yet. Their watchlist is in the Watchlist tab: add what you like with + Watchlist.</p>`}</div>`;
   }
 
   // ================= poster picker: alternatives from IMDb, TVmaze, every Wikipedia, Wikidata and Commons =================
@@ -3766,7 +3918,7 @@ alter publication supabase_realtime add table public.${TABLE};`;
       catch { return set("error", "The sync settings don't look right."); }
       const { data } = await client.auth.getSession(); user = data.session?.user || null;
       client.auth.onAuthStateChange((_e, s) => { const u = s?.user || null, changed = (u?.id || null) !== (user?.id || null); user = u; if (changed) { soc.state = "idle"; soc.at = 0; if (user) { subscribe(); pull(); setTimeout(() => loadSocial(true), 400); } else { unsubscribe(); set("signedout"); soc.state = "signedout"; } } });
-      if (user) { subscribe(); pull(); } else set("signedout");
+      if (user) { subscribe(); pull(); setTimeout(() => loadSocial(true), 1500); } else set("signedout");
     }
     async function pull(){
       if (!client || !user) return;
@@ -3794,9 +3946,10 @@ alter publication supabase_realtime add table public.${TABLE};`;
     function unsubscribe(){ if (chan) { try { client.removeChannel(chan); } catch {} chan = null; } }
     function schedule(){ if (!user) return; clearTimeout(timer); timer = setTimeout(pull, 1200); }
     addEventListener("online", () => pull());
-    document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") { pull(); if (Date.now() - (newEps?.at || 0) > 30 * 6e4) checkNewEpisodes(); } });
+    document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") { pull(); if (user && (view === "shared" || view === "lists")) setTimeout(loadShared, 500); if (Date.now() - (newEps?.at || 0) > 30 * 6e4) checkNewEpisodes(); } });
 
-    let authMode = "in", authMsg = "";
+    let authMode = "in", authMsg = "", joinFrom = "";
+    function openJoin(h){ joinFrom = h; authMode = "up"; authMsg = ""; open(); }
     function panel(){
       const el = $("#sync-panel"); if (!el) return;
       const head = `<div class="sechead"><h3 style="font-size:28px">Sync your devices</h3><button class="btn small" type="button" data-mclose>Close</button></div>`;
@@ -3804,9 +3957,9 @@ alter publication supabase_realtime add table public.${TABLE};`;
       const phone = appUrl ? `<div><span class="lbl">On your phone</span><div class="urlbox"><span>${esc(appUrl)}</span><button class="btn small" type="button" data-copy="${esc(appUrl)}">Copy</button></div><p class="note">Open this on your phone and sign in. iPhone: Safari, Share, Add to Home Screen. Android: Chrome, ⋮ menu, Install app.</p></div>` : "";
       if (!window.supabase?.createClient) { el.innerHTML = head + `<p class="note">The sync library couldn't load. Check your internet connection and reload.</p>`; return; }
       if (!user) {
-        el.innerHTML = head + `<p class="note" style="margin:0">Use the same email and password as your Book Nook and Save Point. Your watchlist goes into your own database, next to your books and games, and only you can sign in to it.</p>
+        el.innerHTML = head + (joinFrom ? `<div class="banner" style="margin:0">🎬 <b>@${esc(joinFrom)}</b> invited you. Make an account (or sign in if you have one) and you'll be friends: you'll see each other's lists and can make shared ones.</div>` : "") + `<p class="note" style="margin:0">Use the same email and password as your Book Nook and Save Point. Your watchlist goes into your own database, next to your books and games, and only you can sign in to it.</p>
           <form class="authf" id="auth-form"><input id="au-email" type="email" autocomplete="email" placeholder="Email" required><input id="au-pass" type="password" autocomplete="${authMode === "in" ? "current-password" : "new-password"}" placeholder="Password" minlength="6" required>
-          ${authMode === "up" ? `<input id="au-invite" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="Invite code (frontrow2026, if a friend sent you)" required>` : ""}
+          ${authMode === "up" ? `<input id="au-invite" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="Invite code (frontrow2026, if a friend sent you)" value="${joinFrom ? INVITE : ""}" required>` : ""}
           <div class="sechead"><button class="btn primary" type="submit">${authMode === "in" ? "Sign in" : "Create account"}</button><button class="linkbtn" type="button" id="au-mode">${authMode === "in" ? "New here? Create an account" : "Have an account? Sign in"}</button></div>
           ${authMsg ? `<div class="note">${esc(authMsg)}</div>` : ""}</form>`;
         return;
@@ -3842,13 +3995,14 @@ alter publication supabase_realtime add table public.${TABLE};`;
       if (f.id !== "auth-form" || !client) return;
       const email = $("#au-email").value.trim(), password = $("#au-pass").value, invite = ($("#au-invite")?.value || "").trim().toLowerCase();
       authMsg = authMode === "in" ? "Signing in…" : "Creating your account…"; panel(); $("#au-email").value = email; $("#au-pass").value = password; if ($("#au-invite")) $("#au-invite").value = invite;
-      const r = authMode === "in" ? await client.auth.signInWithPassword({ email, password }) : await client.auth.signUp({ email, password, options: { data: { invite, name: email.split("@")[0].slice(0, 40), app: "front-row" } } });
+      let r = authMode === "in" ? await client.auth.signInWithPassword({ email, password }) : await client.auth.signUp({ email, password, options: { data: { invite, name: email.split("@")[0].slice(0, 40), app: "front-row" } } });
+      if (authMode === "up" && r.error && invite === INVITE && /database error saving new user|invite/i.test(r.error.message || "")) r = await client.auth.signUp({ email, password, options: { data: { invite: "booknook26", name: email.split("@")[0].slice(0, 40), app: "front-row" } } });
       if (r.error) { const m = r.error.message || "";
         authMsg = /database error saving new user|invite/i.test(m) ? "That invite code isn't right. Ask whoever shared the app with you." : /already registered/i.test(m) ? "That email already has an account. Sign in instead." : /invalid login/i.test(m) ? "That email and password don't match." : m;
         panel(); $("#au-email").value = email; if ($("#au-invite")) $("#au-invite").value = invite; return; }
       if (authMode === "up" && !r.data.session) { authMsg = "Check your email to confirm the account, then sign in here."; authMode = "in"; panel(); }
     }
-    return { connect, schedule, pull, open, paint, onClick, onSubmit, cfg, ref, get user(){ return user; }, get client(){ return client; } };
+    return { connect, schedule, pull, open, openJoin, paint, onClick, onSubmit, cfg, ref, get user(){ return user; }, get client(){ return client; } };
   })();
   async function copy(text, ok){ try { await navigator.clipboard.writeText(text); toast(ok); } catch { const ta = document.createElement("textarea"); ta.value = text; document.body.append(ta); ta.select(); try { document.execCommand("copy"); toast(ok); } catch { toast("Couldn't copy. Select the text and copy it yourself."); } ta.remove(); } }
 
@@ -3927,20 +4081,20 @@ alter publication supabase_realtime add table public.${TABLE};`;
     view = v;
     document.querySelectorAll(".nav [data-go]").forEach(b => { if (b.dataset.go === v) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current"); });
     closePop(); if (v === "discover") openDiscover();
-    document.querySelectorAll(".nav [data-go]").forEach(b => { if (b.dataset.go === (v === "list" ? "lists" : v === "blitz" ? "seen" : v === "friend" ? "friends" : v === "tv" ? "home" : v === "wrap" ? "stats" : v)) b.setAttribute("aria-current", "page"); });
+    document.querySelectorAll(".nav [data-go]").forEach(b => { if (b.dataset.go === (v === "list" ? "lists" : v === "blitz" ? "seen" : v === "friend" ? "friends" : v === "tv" ? "home" : v === "wrap" ? "stats" : v === "shared" ? "lists" : v)) b.setAttribute("aria-current", "page"); });
     $("#marquee").classList.toggle("slim", v !== "home"); setTimeout(layBulbs, 0);
     if (v === "home") openHome();
     if (v === "blitz" && !bz.list && !bz.busy) loadBlitz();
     if (v === "friends") loadSocial(); if (v === "blitz" && !LISTS) loadPool();
     document.body.dataset.view = v;
-    ["home","tv","wrap","library","seen","discover","blitz","friends","friend","lists","list","tonight","stats"].forEach(k => $("#view-" + k).hidden = k !== v);
-    const hv = v === "list" ? "list-" + curList : v;
+    ["home","tv","wrap","shared","library","seen","discover","blitz","friends","friend","lists","list","tonight","stats"].forEach(k => $("#view-" + k).hidden = k !== v);
+    const hv = v === "list" ? "list-" + curList : v === "shared" ? "shared-" + shv.id : v;
     if (location.hash.slice(1) !== hv) history.replaceState(null, "", v === "home" ? location.pathname + location.search : "#" + hv);
     render();
   }
   function render(){
     renderMarquee(); $("#now").hidden = true;
-    if (view === "home") renderHome(); else if (view === "library") renderLibrary(); else if (view === "seen") renderSeen(); else if (view === "discover") renderDiscover(); else if (view === "lists") renderLists(); else if (view === "list") renderListPage(); else if (view === "tonight") renderTonight(); else if (view === "friends") renderFriends(); else if (view === "friend") renderFriend(); else if (view === "blitz") renderBlitz(); else if (view === "tv") renderTvGuide(); else if (view === "wrap") renderWrap(); else renderStats();
+    if (view === "home") renderHome(); else if (view === "library") renderLibrary(); else if (view === "seen") renderSeen(); else if (view === "discover") renderDiscover(); else if (view === "lists") renderLists(); else if (view === "list") renderListPage(); else if (view === "tonight") renderTonight(); else if (view === "friends") renderFriends(); else if (view === "friend") renderFriend(); else if (view === "blitz") renderBlitz(); else if (view === "tv") renderTvGuide(); else if (view === "wrap") renderWrap(); else if (view === "shared") renderShared(); else renderStats();
     if (res.state === "done") renderResults();
     if (pop) renderPop();
   }
@@ -3967,7 +4121,9 @@ alter publication supabase_realtime add table public.${TABLE};`;
   addEventListener("beforeinstallprompt", e => { e.preventDefault(); installEvt = e; $("#install-btn").hidden = false; });
   $("#install-btn").addEventListener("click", async () => { if (!installEvt) return; installEvt.prompt(); try { await installEvt.userChoice; } catch {} installEvt = null; $("#install-btn").hidden = true; });
   addEventListener("appinstalled", () => { $("#install-btn").hidden = true; toast("Front Row is installed"); });
-  function routeHash(){ const h = location.hash.slice(1); if (h.startsWith("list-") && listById(h.slice(5))) { if (view !== "list" || curList !== h.slice(5)) { curList = h.slice(5); go("list"); } return true; } if (["home","tv","wrap","library","seen","discover","blitz","friends","lists","tonight","stats"].includes(h)) { if (h !== view) go(h); return true; } return false; }
+  function routeHash(){ const h = location.hash.slice(1);
+    if (h.startsWith("join=")) { lsSet("front-row-join", decodeURIComponent(h.slice(5)).toLowerCase().replace(/^@/, "")); history.replaceState(null, "", location.pathname + location.search + "#home"); if (view !== "home") go("home"); setTimeout(joinFlow, 600); return true; }
+    if (h.startsWith("shared-")) { shv = { ...shv, id: h.slice(7), tab: "all", pick: null, res: null, addMine: false }; if (view !== "shared") go("shared"); else renderShared(); return true; } if (h.startsWith("list-") && listById(h.slice(5))) { if (view !== "list" || curList !== h.slice(5)) { curList = h.slice(5); go("list"); } return true; } if (["home","tv","wrap","library","seen","discover","blitz","friends","lists","tonight","stats"].includes(h)) { if (h !== view) go(h); return true; } return false; }
   addEventListener("hashchange", routeHash);
   addEventListener("scroll", () => { if (pop && !$("#pop-root .sheet")) closePop(); }, { passive: true });
   addEventListener("resize", () => closePop());
@@ -4015,7 +4171,9 @@ alter publication supabase_realtime add table public.${TABLE};`;
   });
   document.addEventListener("submit", e => {
     const f = e.target;
+    if (f.id === "auth-form") { e.preventDefault(); sync.onSubmit(f); return; }
     if (f.id === "le-form") { e.preventDefault(); saveListEditor(); }
+    if (f.id === "sh-form") { e.preventDefault(); const q = $("#sh-q").value.trim(); if (q) shSearch(q); return; }
     if (f.id === "stp-form") { e.preventDefault(); const q = $("#stp-q").value.trim(); if (q) stopSearch(q); return; }
     if (f.id === "soc-prof") { e.preventDefault(); const h = $("#soc-handle").value.trim().toLowerCase().replace(/^@/, ""), n = $("#soc-name").value.trim();
       if (!/^[a-z0-9_]{3,20}$/.test(h)) { soc.hint = "Handles are 3–20 letters, numbers or _."; return renderFriends(); }
@@ -4045,6 +4203,8 @@ alter publication supabase_realtime add table public.${TABLE};`;
     if (D.listpop) { if (pop && pop.key === D.listpop) return closePop(); return openPop(t, D.listpop); }
     if (D.popst === "watching") { const { it, r } = popTarget(pop.key); if ((it || r)?.type === "tv" && it?.status !== "watching") return openStop(it || r); }
     if (D.relyear) { const it = items().find(x => x.id === D.relyear); if (it?.year) { const was = it.finished || "", g = it.relInfo?.general, fin = g && g.length > 4 && g <= todayISO() ? relToFinished(g) : String(it.year); upsert({ ...it, finished: fin, dateSet: true }, ""); toast(`${it.title}: watched ${fin.length > 4 ? "on " + fmtRel(g) : "in " + it.year}`, () => { const c = items().find(x => x.id === it.id); if (c) upsert({ ...c, finished: was }, ""); }); } closePop(); return; }
+    if (D.popshared) { const { it, r } = popTarget(pop.key), x = it || r; if (!x) return; const k = shKey(x), l = shr.lists.find(y => y.id === D.popshared), on = (l?.data?.items || []).some(y => y.k === k);
+      return shMutate(D.popshared, d => { d.items = d.items || []; if (on) d.items = d.items.filter(y => y.k !== k); else if (!d.items.some(y => y.k === k)) d.items.unshift(shItem(x)); return d; }, on ? `Removed from ${l?.data?.name}` : `Added to ${l?.data?.name}`); }
     if (D.popstop !== undefined) { const { it, r } = popTarget(pop.key); return openStop(it || r); }
     if (D.poppause !== undefined) { const { it } = popTarget(pop.key); if (it) upsert({ ...it, paused: !it.paused }, it.paused ? `${it.title}: back to watching` : `${it.title}: on a break`, true); return renderPop(); }
     if (D.popst) { const { it, r } = popTarget(pop.key); if (it) upsert(withStatus(it, D.popst), `${it.title}: ${STATUS[D.popst]}`, true); else if (r) addFrom(r, D.popst, {}, true); renderResults(); return renderPop(); }
@@ -4086,6 +4246,40 @@ alter publication supabase_realtime add table public.${TABLE};`;
     if (D.open) { const it = items().find(x => x.id === D.open); if (it) { closeModal(); openCard(it); } return; }
     if (D.ep) return plusEp(D.ep, t);
     if (D.stopnew !== undefined) return openStop(null);
+    if (D.openshared) { shv = { ...shv, id: D.openshared, tab: "all", pick: null, res: null, addMine: false, q: "" }; go("shared"); scrollTo({ top: 0 }); return; }
+    if (D.shtab) { shv.tab = D.shtab; return renderShared(); }
+    if (D.shretry !== undefined) { shr.state = "idle"; return loadShared(); }
+    if (D.copyshared !== undefined) { try { const sql = await fetch("supabase/shared.sql").then(r => r.text()); await navigator.clipboard.writeText(sql); toast("Shared lists setup copied"); } catch { toast("Couldn't copy. Open supabase/shared.sql on GitHub."); } return; }
+    if (D.newshared !== undefined) { if (!soc.friends.length) { toast("Add a friend first"); return go("friends"); } return openNewShared(D.newshared || null, null); }
+    if (D.sharelist) { if (soc.state !== "ready") { await loadSocial(true); } if (!soc.friends.length) { toast("Add a friend first, then share"); return go("friends"); } return openNewShared(null, D.sharelist); }
+    if (D.nshwho) { nsh.name = $("#nsh-name")?.value ?? nsh.name; nsh.who.has(D.nshwho) ? nsh.who.delete(D.nshwho) : nsh.who.add(D.nshwho); return renderNewShared(); }
+    if (D.nshstyle) { nsh.name = $("#nsh-name")?.value ?? nsh.name; nsh.style = D.nshstyle; return renderNewShared(); }
+    if (D.nshdel !== undefined) { if (nsh.delAsk !== true) { nsh.delAsk = true; t.textContent = "Tap again to delete it for everyone"; return; } await C().from("fr_shared").delete().eq("id", nsh.edit); shr.lists = shr.lists.filter(l => l.id !== nsh.edit); closeModal(); toast("Shared list deleted"); return go("lists"); }
+    if (D.nshgo !== undefined) { const name = ($("#nsh-name")?.value || "").trim() || "Our list"; const move = $("#nsh-move")?.checked;
+      if (nsh.edit) { const id = nsh.edit, who = [...nsh.who]; await C().from("fr_shared").update({ members: who }).eq("id", id); closeModal(); return shMutate(id, d => { d.name = name; d.style = nsh.style; return d; }, "Saved"); }
+      t.disabled = true; const its = nsh.from ? listMembers(nsh.from).map(shItem) : [];
+      const row = await createShared(name, nsh.style, [...nsh.who], its); if (!row) { t.disabled = false; return; }
+      closeModal(); shv = { ...shv, id: row.id, tab: "all", pick: null, res: null, addMine: false }; go("shared"); scrollTo({ top: 0 });
+      if (nsh.from && move) { const lid = nsh.from; lib.items = lib.items.map(x => (x.lists || []).includes(lid) ? { ...setMember(x, lid, false), updatedAt: Date.now() } : x); lib.lists = lists().filter(l => l.id !== lid); lib.listsAt = Date.now(); commit(); }
+      toast(`Shared with ${[...nsh.who].map(nameOf).join(", ")}`); return; }
+    if (D.shedit !== undefined) { const l = shr.lists.find(x => x.id === shv.id); if (!l) return; nsh = { name: l.data?.name || "", style: l.data?.style || "velvet", who: new Set(l.members || []), from: "", edit: l.id }; renderNewShared();
+      $(".modal .mbody").insertAdjacentHTML("beforeend", `<button class="btn small ghost danger" type="button" data-nshdel>Delete this shared list</button>`); $(".modal h3").textContent = "Edit shared list"; $("[data-nshgo]").textContent = "Save"; $("[data-nshgo]").disabled = false; document.addEventListener("keydown", escClose); return; }
+    if (D.shvote) { const k = D.k, val = Number(D.shvote), me = meId(); return shMutate(shv.id, d => { const x = (d.items || []).find(y => y.k === k); if (!x) return null; x.v = x.v || {}; if (x.v[me] === val) delete x.v[me]; else x.v[me] = val; return d; }); }
+    if (D.shwatched || D.shsaw) { const k = D.shwatched || D.shsaw, me = meId(), l = shr.lists.find(y => y.id === shv.id), x = l?.data?.items?.find(y => y.k === k); if (!x) return;
+      const r = fromShelf(x), have = findSame(r); if (!have) addFrom(r, "watched", {}, true); else if (have.status !== "watched") upsert(withStatus(have, "watched"), "");
+      shv.pick = null; return shMutate(shv.id, d => { const y = (d.items || []).find(z => z.k === k); if (!y) return null; y.w = y.w || {}; y.w[me] = todayISO(); return d; }, `${x.t}: marked as watched, and added to your Seen`); }
+    if (D.shdel) { const k = D.shdel; return shMutate(shv.id, d => { d.items = (d.items || []).filter(y => y.k !== k); return d; }, "Removed from the shared list"); }
+    if (D.shopen) { const l = shr.lists.find(y => y.id === shv.id), x = l?.data?.items?.find(y => y.k === D.shopen); if (!x) return; const r = fromShelf(x), have = findSame(r); return have ? openCard(have) : openCard({ ...r, status: "want" }, { isNew: true, hint: `On your shared list “${l.data?.name || ""}”` }); }
+    if (D.shaddmine !== undefined) { shv.addMine = !shv.addMine; shv.res = null; return renderShared(); }
+    if (D.shclear !== undefined) { shv.res = null; shv.q = ""; return renderShared(); }
+    if (D.shaddit) { const x = items().find(y => y.id === D.shaddit); if (!x) return; return shMutate(shv.id, d => { d.items = d.items || []; if (!d.items.some(y => y.k === shKey(x))) d.items.unshift(shItem(x)); return d; }, `Added ${x.title}`); }
+    if (D.shaddres !== undefined) { const x = shv.res?.[Number(D.shaddres)]; if (!x) return; return shMutate(shv.id, d => { d.items = d.items || []; if (!d.items.some(y => y.k === shKey(x))) d.items.unshift(shItem(x)); return d; }, `Added ${x.title}`); }
+    if (D.shpick !== undefined) { const l = shr.lists.find(y => y.id === shv.id); if (!l) return; const mem = shMembers(l), its = (l.data?.items || []).filter(x => !Object.keys(x.w || {}).length);
+      const good = its.filter(x => mem.every(u => x.v?.[u] === 1)), ok = its.filter(x => !mem.some(u => x.v?.[u] === -1)), from = (good.length ? good : ok.length ? ok : its).filter(x => x.k !== shv.pick);
+      shv.pick = (from.length ? from : its)[Math.floor(Math.random() * Math.max(1, (from.length ? from : its).length))]?.k || null; renderShared(); scrollTo({ top: 0, behavior: "smooth" }); return; }
+    if (D.shnopick !== undefined) { shv.pick = null; return renderShared(); }
+    if (D.flist) { fv = { id: D.flist, tab: "lists" }; go("friend"); setTimeout(() => $("#fl-" + CSS.escape(D.lid))?.scrollIntoView({ behavior: "smooth" }), 80); return; }
+    if (D.togpick) { const sh = soc.shelves[D.togpick], mine = new Map(items().filter(x => x.status === "want").map(x => [shKey(x), x])), both = (sh?.items || []).filter(x => x.st === "want" && mine.has(shKey(x))); const x = both[Math.floor(Math.random() * both.length)]; if (x) openCard(mine.get(shKey(x)), { hint: "🎲 Tonight's pick: you both want to watch it" }); return; }
     if (D.tvg) { tg.tab = D.tvg; if (view !== "tv") { go("tv"); scrollTo({ top: 0 }); } else renderTvGuide(); if (!newEps.at && !newEps.busy) checkNewEpisodes(); return; }
     if (D.wrap) { wr = { year: Number(D.wrap), i: 0 }; go("wrap"); scrollTo({ top: 0 }); return; }
     if (D.wi !== undefined) { wr.i = Math.max(0, Number(D.wi)); return renderWrap(); }
@@ -4162,13 +4356,13 @@ alter publication supabase_realtime add table public.${TABLE};`;
     if (t.id === "soc-signin") return sync.open();
     if (D.socretry !== undefined) return loadSocial(true);
     if (D.copysocial !== undefined) { try { const sql = await fetch("supabase/social.sql").then(r => r.text()); await navigator.clipboard.writeText(sql); toast("Friends setup copied"); } catch { toast("Couldn't copy. Open supabase/social.sql on GitHub instead."); } return; }
-    if (D.socinvite !== undefined) { const txt = `Come watch along with me on Front Row 🎬\n${location.origin}${location.pathname}\nCreate an account with the invite code ${INVITE}, then add me: @${soc.me?.handle || ""}\n(Already use Book Nook or Save Point? Just sign in with that account.)`; if (navigator.share) { try { await navigator.share({ text: txt }); } catch {} } else { try { await navigator.clipboard.writeText(txt); toast("Invite copied. Paste it to your friend."); } catch {} } return; }
+    if (D.socinvite !== undefined) { const link = `${location.origin}${location.pathname}#join=${encodeURIComponent(soc.me?.handle || "")}`; const txt = `Come watch along with me on Front Row 🎬\nOpen this link and make an account. We'll be friends straight away, and you'll see my lists:\n${link}\n(Invite code, if it asks: ${INVITE}. Already use Book Nook or Save Point? Just sign in with that account.)`; if (navigator.share) { try { await navigator.share({ text: txt }); } catch {} } else { try { await navigator.clipboard.writeText(txt); toast("Invite copied. Paste it to your friend."); } catch {} } return; }
     if (D.socedit !== undefined) { soc.edit = !soc.edit; soc.hint = ""; return renderFriends(); }
     if (D.socreq) { const { error } = await C().from("sp_friends").insert({ requester: U().id, addressee: D.socreq }); toast(error ? (/duplicate/i.test(error.message) ? "Request already sent" : error.message) : "Friend request sent"); return loadSocial(true); }
     if (D.socaccept) { await C().from("sp_friends").update({ status: "accepted" }).eq("requester", D.socaccept).eq("addressee", U().id); toast("Friend added"); return loadSocial(true); }
     if (D.socdecline) { await C().from("sp_friends").delete().eq("requester", D.socdecline).eq("addressee", U().id); return loadSocial(true); }
     if (D.socunfriend) { if (!confirmUnfriend || confirmUnfriend !== D.socunfriend) { confirmUnfriend = D.socunfriend; t.textContent = "Tap again to remove"; return; } confirmUnfriend = null; await C().from("sp_friends").delete().or(`and(requester.eq.${U().id},addressee.eq.${D.socunfriend}),and(requester.eq.${D.socunfriend},addressee.eq.${U().id})`); await loadSocial(true); return go("friends"); }
-    if (D.friend) { fv = { id: D.friend, tab: "watching" }; const sh = soc.shelves[D.friend]; if (sh && !(sh.items || []).some(x => x.st === "watching")) fv.tab = "watched"; go("friend"); scrollTo({ top: 0 }); return; }
+    if (D.friend) { fv = { id: D.friend, tab: "together" }; go("friend"); scrollTo({ top: 0 }); return; }
     if (D.ftab) { fv.tab = D.ftab; return renderFriend(); }
     if (D.fitem) { const x = friendItem(D.fitem, D.k); if (!x) return; const r = fromShelf(x), have = findSame(r); return have ? openCard(have) : openCard({ ...r, status: "want" }, { isNew: true, hint: `${soc.friends.find(f => f.user_id === D.fitem)?.name || "Your friend"} ${verb(x)} it` }); }
     if (D.fadd) { const x = friendItem(D.fadd, D.k); if (!x) return; addFrom(fromShelf(x), D.st, {}, D.st === "watched"); return view === "friend" ? renderFriend() : renderFriends(); }
