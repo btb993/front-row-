@@ -805,6 +805,7 @@ footer .row2{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
 /* v2.2: ready-made lists, import, friends */
+.toast .tx{font-weight:700}
 .shppl{display:flex;gap:0;align-items:center}.shppl .av{margin-left:-6px;box-shadow:0 0 0 2px var(--panel)}
 .shppl.big{gap:12px;flex-wrap:wrap;margin:6px 0}.shppl.big span{display:flex;gap:6px;align-items:center}.shppl.big .av{margin:0}
 .shgrid .rc{position:relative}
@@ -1074,7 +1075,29 @@ textarea.bulk{width:100%;min-height:180px;border:1px solid var(--line);border-ra
     i >= 0 ? lib.items[i] = it : lib.items.push(it);
     delete lib.deleted[it.id];
     commit();
-    if (msg) toast(msg, undo ? () => { if (before) upsert({ ...before }); else removeItem(it.id); } : null);
+    const undoFn = undo ? () => { if (before) upsert({ ...before }); else removeItem(it.id); } : null;
+    if (before && before.status !== "watched" && it.status === "watched" && offerOffLists(it, msg, undoFn)) return;
+    if (msg) toast(msg, undoFn);
+  }
+  // seen it → take it off the lists it was waiting on (private lists lose it; shared lists mark it watched by you)
+  function offerOffLists(it, msg, undoFn){
+    const mode = prefs().offList || "ask";
+    const mine = (it.lists || []).map(listById).filter(Boolean);
+    const k = typeof shKey === "function" ? shKey(it) : "", me = U()?.id;
+    const shared = (typeof shr !== "undefined" ? shr.lists : []).filter(l => (l.data?.items || []).some(x => x.k === k && !(x.w || {})[me]));
+    if (mode === "never" || (!mine.length && !shared.length)) return false;
+    const names = [...mine.map(l => l.name), ...shared.map(l => l.data?.name || "shared list")];
+    const label = names.length === 1 ? `“${names[0]}”` : `${names.length} lists`;
+    const doIt = () => {
+      const cur = items().find(x => x.id === it.id); if (!cur) return;
+      let o = { ...cur }; mine.forEach(l => { o = setMember(o, l.id, false); });
+      if (mine.length) { o.updatedAt = Date.now(); const i = lib.items.findIndex(x => x.id === o.id); lib.items[i] = o; commit(); }
+      shared.forEach(l => shMutate(l.id, d => { const x = (d.items || []).find(y => y.k === k); if (!x) return null; x.w = x.w || {}; x.w[me] = todayISO(); return d; }));
+      return cur;
+    };
+    if (mode === "always") { const was = doIt(); toast(`${msg || it.title + ": seen"} · taken off ${label}`, () => { if (was) { const i = lib.items.findIndex(x => x.id === was.id); if (i >= 0) { lib.items[i] = { ...lib.items[i], lists: was.lists, listAdded: was.listAdded, updatedAt: Date.now() }; commit(); } } undoFn?.(); }); return true; }
+    toast(msg || `${it.title}: seen`, undoFn, [[`Take off ${label}`, () => { doIt(); toast(`Taken off ${label}`); }]]);
+    return true;
   }
   function removeItem(id, msg){
     const before = lib.items.find(x => x.id === id);
@@ -1082,11 +1105,12 @@ textarea.bulk{width:100%;min-height:180px;border:1px solid var(--line);border-ra
     if (msg && before) toast(msg, () => upsert({ ...before }));
   }
   function setLists(l, msg){ lib.lists = l; lib.listsAt = Date.now(); commit(); if (msg) toast(msg); }
-  function toast(msg, undo){
+  function toast(msg, undo, extra){
     document.querySelectorAll(".toast").forEach(t => t.remove());
-    const t = document.createElement("div"); t.className = "toast"; t.innerHTML = `<span>${esc(msg)}</span>${undo ? `<button type="button">Undo</button>` : ""}`;
-    if (undo) t.querySelector("button").onclick = () => { t.remove(); undo(); };
-    document.body.append(t); setTimeout(() => t.remove(), undo ? 5000 : 2800);
+    const t = document.createElement("div"); t.className = "toast"; t.innerHTML = `<span>${esc(msg)}</span>${(extra || []).map(([l]) => `<button type="button" class="tx">${esc(l)}</button>`).join("")}${undo ? `<button type="button" class="tu">Undo</button>` : ""}`;
+    if (undo) t.querySelector(".tu").onclick = () => { t.remove(); undo(); };
+    t.querySelectorAll(".tx").forEach((b, i) => { b.onclick = () => { t.remove(); extra[i][1](); }; });
+    document.body.append(t); setTimeout(() => t.remove(), extra?.length ? 8000 : undo ? 5000 : 2800);
   }
 
   // ================= theme =================
@@ -4078,6 +4102,8 @@ alter publication supabase_realtime add table public.${TABLE};`;
       <div><span class="lbl">My streaming services</span><div class="svcpick">${SERVICES.map(([id, n, c]) => `<button type="button" data-svc="${id}" style="--c:${c}" aria-pressed="${prefs().services.includes(id)}">${esc(n)}</button>`).join("")}</div>
         <div class="ppq" style="margin-top:8px;align-items:center"><span class="note">Country</span><select class="sel" id="svc-country">${COUNTRIES.map(([k, n]) => `<option value="${k}" ${prefs().country === k ? "selected" : ""}>${FLAG(k)} ${n}</option>`).join("")}</select></div>
         <p class="note">Titles on your services get a badge, and you can filter the watchlist and Tonight to what you can stream right now. Needs the IMDb helper below.</p></div>
+      <div><span class="lbl">When I mark something as seen</span><div class="seg" role="group">${[["ask", "Ask to take it off my lists"], ["always", "Take it off my lists"], ["never", "Keep it on my lists"]].map(([k, t]) => `<button type="button" data-offlist="${k}" aria-pressed="${(prefs().offList || "ask") === k}">${t}</button>`).join("")}</div>
+        <p class="note">For shared lists it's marked as watched by you instead, so your friend keeps it.</p></div>
       <div><span class="lbl">New episode alerts</span><label style="display:flex;gap:9px;align-items:center;cursor:pointer"><input type="checkbox" id="notify-on" ${lsGet("front-row-notify", false) ? "checked" : ""}> Send a notification when a show I watch has a new episode out</label>
         <p class="note">Checks whenever you open Front Row. On a phone, install the app first (Add to Home Screen) so notifications can appear.</p></div>
       <div id="fn-box">${fnBox()}</div>
@@ -4423,6 +4449,7 @@ alter publication supabase_realtime add table public.${TABLE};`;
       const ids = new Set(und.map(x => x.id)), now = Date.now(), today = todayISO(); let exact = 0;
       lib.items = lib.items.map(x => { if (!ids.has(x.id)) return x; const g = x.relInfo?.general; const fin = g && g.length > 4 && g <= today ? (exact++, relToFinished(g)) : String(x.year); return { ...x, finished: fin, dateSet: true, updatedAt: now }; }); commit();
       toast(`Dated ${und.length} title${und.length > 1 ? "s" : ""}: ${exact} by their release day or month, ${und.length - exact} by the year`, () => { lib.items = lib.items.map(x => ids.has(x.id) ? { ...x, finished: "", updatedAt: Date.now() } : x); commit(); }); return; }
+    if (D.offlist) { prefs().offList = D.offlist; prefs().at = Date.now(); saveLocal(); sync.schedule(); document.querySelectorAll("[data-offlist]").forEach(b => b.setAttribute("aria-pressed", b.dataset.offlist === D.offlist)); return; }
     if (D.snrate !== undefined) { sn.rf = sn.rf === "unrated" ? "" : "unrated"; return renderSeen(); }
     if (D.recs !== undefined) { if (POOL && quickRecs(String(Date.now()))) { toast("Fresh picks"); return; } return buildRecs(); }
     if (D.recdeep !== undefined) return buildRecs();
