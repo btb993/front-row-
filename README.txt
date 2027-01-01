@@ -36,6 +36,14 @@ What's in this folder
   Here, press "Restore a backup", paste it and press Restore.
   Posters and details are then looked up for every title.
 
+WHAT'S INSIDE (v3.0)
+- Home is a small cinema: tonight's pick on the screen, you and your partner in the front row.
+- Five places: Home, Library (Watchlist, Seen, Lists, Stats), Add, Together, Discover.
+- Add (the + button): type, tap +, done. Choose where it goes: you two, just you, seen, watching or a list.
+- Together: every list you share in one place. Vote, pick for tonight, mark watched for both, rate
+  separately, and keep one shared episode count for series. Uses the existing fr_shared table.
+- Android: share a title from IMDb or a browser straight to the installed app.
+
 WHAT'S INSIDE (v2.2)
 - Discover: dozens of ready-made lists for films and TV (popular, top rated, genres, decades,
   world cinema incl. Serbian and Croatian, studios, networks, awards). They open instantly and

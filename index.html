@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-ver="2.2">
+<html lang="en" data-ver="3.0">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -951,6 +951,179 @@ textarea.bulk{width:100%;min-height:180px;border:1px solid var(--line);border-ra
 .flist{margin-top:16px}
 .nav button.hasnew{position:relative}
 .nav button.hasnew::after{content:"";position:absolute;top:4px;right:22%;width:8px;height:8px;border-radius:50%;background:#e33}
+
+/* ===================== v3: calmer, roomier, one thing at a time ===================== */
+:root{--r:16px}
+.wrap{gap:0;padding-top:14px}
+main{min-width:0}
+.top{border-bottom:0}
+#sync-btn:has(.dot.ok){display:none}
+.pillbtn#settings-btn{width:38px;height:38px;padding:0;justify-content:center;background:transparent;border-color:transparent}
+.nav .navadd{background:var(--accent);color:var(--accent-ink)}
+.nav .navadd:hover{color:var(--accent-ink);filter:brightness(1.1)}
+.nav .navadd[aria-current]{background:var(--accent);color:var(--accent-ink)}
+.nav button.hasnew::after{top:3px;right:8px;background:var(--gold);box-shadow:none}
+body:not([data-view="discover"]) #marquee,body:not([data-view="stats"]) footer,.ldots{display:none}
+#marquee{margin:0 0 6px;padding:0;background:none;box-shadow:none;border:0;border-radius:0;overflow:visible}
+#marquee::before,#marquee .bulbs,#marquee .sign,#marquee .tally,#marquee .board,#marquee #qtype,#marquee .find .btn{display:none}
+#marquee .mgrid{display:block}
+#marquee .find{min-width:0;width:100%}
+#marquee .find input{border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:999px;padding:13px 16px 13px 46px}
+#marquee .find input::placeholder{color:var(--muted)}#marquee .find svg{color:var(--muted);left:17px}
+.results{margin:10px 0 18px}
+.icb{position:relative;width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:var(--panel);display:grid;place-items:center;cursor:pointer;color:var(--ink)}
+.icb .nd{position:absolute;top:1px;right:1px;width:10px;height:10px;border-radius:50%;background:var(--gold)}
+svg.ic{width:18px;height:18px;flex:none;vertical-align:-4px}
+.btn .ic{width:16px;height:16px;vertical-align:-3px;margin-right:3px}
+.gold{color:var(--gold)}.btn.gold,.pills .gold{color:#1a1206}
+h3.sh{font-size:22px;margin:22px 0 10px}
+
+/* the little cinema */
+.stage{--sh:360px;position:relative;height:var(--sh);border-radius:24px;overflow:hidden;isolation:isolate;color:#FFF1D6;
+  background:radial-gradient(ellipse 75% 60% at 50% 34%,#5b1520 0,#2a0a11 55%,#120508 100%);box-shadow:var(--shadow),inset 0 0 0 1px rgba(255,217,138,.16)}
+.sbulbs{position:absolute;z-index:5;left:0;right:0;top:0;height:22px;background:linear-gradient(180deg,#1b070b,#2c0d13);border-bottom:1px solid rgba(255,217,138,.35);box-shadow:0 6px 18px rgba(0,0,0,.45)}
+.sbulbs::before,.sbulbs::after{content:"";position:absolute;inset:0;background:radial-gradient(circle,#fff7dc 0 2.4px,#ffc65e 3.2px,rgba(255,170,60,.34) 4.6px,transparent 9px) 0 0/34px 22px}
+.sbulbs::after{background-position:17px 0;animation:sb 1.8s steps(1) infinite}.sbulbs::before{animation:sb 1.8s steps(1) -.9s infinite}
+@keyframes sb{0%,100%{opacity:1}50%{opacity:.28}}
+.drape{position:absolute;z-index:4;top:22px;bottom:0;width:clamp(26px,9%,120px);background:repeating-linear-gradient(90deg,#4f0c16 0 5px,#8f1a2a 10px 14px,#5e0f1a 19px 22px);box-shadow:0 0 26px rgba(0,0,0,.7)}
+.drape.l{left:0;border-radius:0 0 70% 0/0 0 100% 0}.drape.r{right:0;border-radius:0 0 0 70%/0 0 0 100%;transform:none}
+.beam{position:absolute;z-index:1;left:50%;bottom:-40px;width:90%;height:110%;transform:translateX(-50%);background:linear-gradient(0deg,rgba(255,236,190,.16),rgba(255,236,190,.02) 70%);clip-path:polygon(48% 100%,52% 100%,92% 8%,8% 8%);pointer-events:none}
+.scr{position:absolute;z-index:2;left:50%;top:44px;transform:translateX(-50%);width:min(620px,80%);height:calc(var(--sh) - 122px);border-radius:10px;overflow:hidden;display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px;align-items:center;padding:16px 20px;background:#0c0709;box-shadow:0 0 0 5px #0a0506,0 0 0 6px rgba(255,217,138,.25),0 0 60px rgba(255,214,150,.22)}
+.scrbg{position:absolute;inset:0;z-index:-1}.scrbg img{width:100%;height:100%;object-fit:cover;filter:blur(26px) saturate(1.3) brightness(.5);transform:scale(1.25)}
+.scr .poster{height:calc(var(--sh) - 154px);width:auto;aspect-ratio:2/3;border:0;padding:0;border-radius:8px;cursor:pointer;box-shadow:0 12px 30px rgba(0,0,0,.6);--fs:12px}
+.scrt{min-width:0;display:grid;gap:7px;justify-items:start}
+.scrk{font-family:var(--f-mono);font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:#FFD98A}
+.scrt h2{font-size:clamp(25px,4.6vw,46px);line-height:.98;color:#fff;text-transform:none;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;text-shadow:0 2px 14px rgba(0,0,0,.6)}
+.scrt p{margin:0;font-size:15px;color:#F0DCC8}.scrt .qa{margin:4px 0 0;gap:7px}
+.scr .btn.primary{background:#FF4D5A;border-color:#FF4D5A;color:#170B0E}.scr .scrn{background:rgba(0,0,0,.38);border-color:rgba(255,241,214,.32);color:#FFF1D6}
+.scr.none{grid-template-columns:1fr;text-align:center}.scr.none .scrt{justify-items:center}
+.seats{position:absolute;z-index:3;left:0;right:0;bottom:0;height:64px}.seats svg{position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(0 -8px 14px rgba(0,0,0,.5))}
+.ppl{position:absolute;left:50%;bottom:36px;transform:translateX(-50%);display:flex;gap:30px;z-index:-1}
+.ppl .av{box-shadow:0 0 0 2px #2a0a10,0 0 22px rgba(255,217,138,.35)}
+.seatfree{width:38px;height:38px;border-radius:50%;border:2px dashed rgba(255,241,214,.55);background:rgba(0,0,0,.35);color:#FFF1D6;font-size:20px;line-height:1;cursor:pointer}
+.ppl:has(.seatfree){z-index:4}
+.pills{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:14px 0 2px}
+.pills button{flex:none;display:flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:999px;padding:9px 15px 9px 12px;font:inherit;font-size:14.5px;font-weight:600;cursor:pointer}
+.pills .ic{color:var(--muted)}.pills b{color:var(--muted);font-weight:600}.pills .hot{border-color:var(--gold)}.pills .hot .ic,.pills .hot b{color:var(--gold)}
+.hs{margin-top:24px}.hsh{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px}.hsh h3{font-size:25px}.hsh small{font-family:var(--f-body);font-size:14px;font-weight:400;color:var(--muted);margin-left:8px}
+.linkbtn{text-decoration:none}
+.wrapslim{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;margin-top:22px;padding:14px 18px;border:0;border-radius:var(--r);background:linear-gradient(100deg,#6d1322,#2b0a11);color:#FFF1D6;font:inherit;cursor:pointer;text-align:left}
+.wrapslim b{font-family:var(--f-display);font-size:23px}.wrapslim span{border:1px solid rgba(255,217,138,.6);color:#FFD98A;border-radius:999px;padding:4px 14px;font-weight:600;font-size:14px}
+
+/* tabs, filters */
+.sub{display:flex;gap:22px;border-bottom:1px solid var(--line);margin:4px 0 14px;overflow-x:auto;scrollbar-width:none}
+.sub button{flex:none;border:0;background:none;padding:9px 0 11px;font:inherit;font-size:16px;font-weight:600;color:var(--muted);cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-1px}
+.sub button[aria-selected="true"]{color:var(--ink);border-color:var(--accent)}.sub small{margin-left:6px;font-weight:400;font-size:13px;color:var(--muted)}
+.tbar{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px}
+.sg3{display:flex;background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:3px}
+.sg3 button{border:0;background:none;color:var(--muted);font:inherit;font-size:14px;font-weight:600;border-radius:999px;padding:6px 15px;cursor:pointer}.sg3 button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.fbtn{display:flex;gap:7px;align-items:center;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:999px;padding:8px 15px;font:inherit;font-size:14px;font-weight:600;cursor:pointer;white-space:nowrap}.fbtn .ic{width:16px;height:16px}.fbtn.on{border-color:var(--gold);color:var(--gold)}
+.fpanel{display:grid;gap:12px;background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:14px;margin-bottom:14px;justify-items:start}.fpanel>*{max-width:100%}.fpanel .filterq,.fgrid2{width:100%;margin:0}
+.fgrid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}.blsel{margin-bottom:16px;max-width:560px}
+.fl{display:grid;gap:4px;min-width:0;font-size:13px;color:var(--muted)}.fl .sel{width:100%;min-width:0;padding:9px 10px;font-size:15px;color:var(--ink)}
+.fsum{margin:0 0 4px;color:var(--muted);font-size:14.5px}
+.nudge{display:flex;gap:8px;align-items:center;border:0;background:none;color:var(--muted);font:inherit;font-size:14.5px;padding:2px 0 6px;cursor:pointer}.nudge b{color:var(--accent)}
+.fstrip{display:flex;gap:7px;overflow-x:auto;scrollbar-width:none;margin-bottom:14px}
+.fstrip button{flex:none;display:flex;align-items:center;gap:6px;border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:999px;padding:7px 14px;font:inherit;font-size:14px;cursor:pointer}.fstrip small{color:var(--muted)}
+.fstrip button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}.fstrip button[aria-pressed="true"] small{color:inherit;opacity:.7}
+.fstrip .sw{width:16px;height:16px;border-radius:5px;background:var(--sw,var(--lb))}.fstrip .sw::before,.fstrip .sw::after{display:none}
+.drow{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+
+/* posters first: actions sit on the poster */
+.grid{grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:22px 16px;margin-top:8px}
+.cardw,.rc{container-type:inline-size;position:relative}
+.cardw{content-visibility:auto;contain-intrinsic-size:auto 290px}
+.card:hover .poster,.card:focus-visible .poster,.rc .pb:hover .poster{transform:none;box-shadow:0 0 0 2px var(--gold)}
+.poster{border-radius:10px}
+.card .ct,.rc .t,.tc .t{font-size:14.5px;font-weight:600;line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.card .cs{font-size:13px;white-space:nowrap}.card .cs>span:first-child{overflow:hidden;text-overflow:ellipsis;min-width:0}.card .cs>span:last-child:not(:first-child){flex:none}
+.shppl.big>span>.av{display:inline-grid;place-items:center}.card .sc.imdb,.rc .sc.imdb{background:none;color:var(--muted);padding:0;font-family:inherit;font-size:13px;border:0}.card .sc.imdb::before{content:"★ ";color:var(--gold)}
+.rc .f{display:none}.rc .scores,.rc .sc.rt,.rc .sc.mc,.rc .sc small{display:none}
+.cquick{position:absolute;top:calc(150cqw - 42px);right:6px;z-index:6}.cquick .btn{display:none}
+.cquick .btn.gold{display:grid;place-items:center;width:36px;height:36px;min-height:0;padding:0;border-radius:50%;font-size:0;border:0;background:rgba(14,6,8,.74);color:#FFD98A;backdrop-filter:blur(6px)}
+.cquick .btn.gold::before{content:"✓";font-size:18px;font-weight:700}.cquick .btn.gold:hover{background:var(--gold);color:#1a1206}
+.cbtn{width:32px;height:32px;top:6px;right:6px;background:rgba(14,6,8,.6)}
+.rc .acts{position:absolute;top:calc(150cqw - 42px);left:6px;right:6px;z-index:6;display:flex!important;justify-content:space-between;pointer-events:none}
+.rc .acts>*{pointer-events:auto}
+.rc .acts .btn{flex:none!important;width:36px;height:36px!important;min-height:0!important;padding:0!important;border-radius:50%;border:0;display:grid;place-items:center;font-size:19px!important;line-height:1;background:rgba(14,6,8,.74);color:#fff;backdrop-filter:blur(6px)}
+.rc .acts .btn.primary{order:2;background:var(--accent);color:var(--accent-ink)}.rc .acts .btn:not(.primary){color:#FFD98A}.rc .acts .bt{display:none}
+.rc .acts .have{width:auto;margin:0 auto 0 0;border:0;background:rgba(14,6,8,.8);color:#8CE3AF;font-size:11px;padding:5px 9px;border-radius:999px}
+.rc .because{font-size:12.5px;line-height:1.3;color:var(--muted);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.row{gap:12px;scrollbar-width:none;margin-right:-16px;padding-right:16px}
+.row .rc,.row .cardw,.row .tc{flex:0 0 132px;scroll-snap-align:start}
+
+/* together */
+.duo{display:flex;align-items:center;gap:14px;margin:4px 0 14px}.duo>div{flex:1;min-width:0}.duo h2{font-size:30px;text-transform:none}.duoav{display:flex}.duoav .av+.av{margin-left:-12px;box-shadow:0 0 0 3px var(--bg)}
+.duob{display:flex;gap:9px;margin-bottom:18px}.duob .btn{flex:0 1 230px;padding:12px 14px;border-radius:13px;font-size:15.5px}
+.tgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:20px 14px}
+.tc{position:relative;min-width:0;container-type:inline-size}.tc.veto{opacity:.5}
+.tcb{display:grid;gap:6px;width:100%;border:0;background:none;padding:0;text-align:left;color:var(--ink);font:inherit;cursor:pointer}.tcb:hover .poster{box-shadow:0 0 0 2px var(--gold)}
+.tc .f{font-size:13px;color:var(--muted);display:flex;gap:6px;align-items:center}
+.tcm{position:absolute;right:6px;top:6px;z-index:4;width:30px;height:30px;border-radius:50%;background:rgba(14,6,8,.72);display:grid;place-items:center;font-size:15px}
+.tcn{position:absolute;left:6px;top:6px;z-index:4;background:var(--gold);color:#1a1206;font-weight:700;font-size:11px;border-radius:999px;padding:2px 9px}
+.tcv{position:absolute;top:calc(150cqw - 42px);left:6px;right:6px;display:flex;justify-content:space-between;z-index:5}
+.tcv button{width:38px;height:38px;border-radius:50%;border:0;background:rgba(14,6,8,.78);font-size:17px;cursor:pointer;backdrop-filter:blur(6px)}.tcv button:hover{background:var(--gold)}
+.wcds{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px;margin-bottom:20px}
+.wcd,.tpk,.askr{display:grid;grid-template-columns:74px minmax(0,1fr);gap:14px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:11px}
+.wcd .poster,.tpk .poster,.askr .poster{width:100%;border:0;padding:0;border-radius:8px;--fs:8px;cursor:pointer}.wcd>div,.tpk>div{display:grid;gap:5px;min-width:0}.wcd .qa,.tpk .qa{margin:4px 0 0}.wcd b{font-size:16.5px}.wcd .muted{font-size:13.5px}
+.tpk{grid-template-columns:104px minmax(0,1fr);border-color:var(--gold);margin-bottom:18px}.tpk h3{font-size:28px;line-height:1}
+.askr{grid-template-columns:46px minmax(0,1fr) auto;margin-bottom:18px}.askr .crate.big .rs{width:28px;height:28px;font-size:25px}.askr .crate.big .rs i::before{width:28px;height:28px}
+
+/* sheets: add, and one shared title */
+.bsheet{position:fixed;inset:0;z-index:38;background:rgba(8,3,5,.66);display:flex;align-items:center;justify-content:center;padding:20px;animation:fadein .15s}
+#tsh-root .bsheet{z-index:37}@keyframes fadein{from{opacity:0}}@keyframes upin{from{transform:translateY(26px);opacity:.4}}
+.bs{position:relative;width:min(520px,100%);max-height:88vh;overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:24px;padding:22px;animation:upin .22s ease-out;overscroll-behavior:contain}
+.bs.tall{height:min(760px,88vh);padding:0 18px 18px}.bsx{position:absolute;right:12px;top:12px;width:36px;height:36px;border-radius:50%;border:0;background:var(--bg2);color:var(--ink);font-size:20px;cursor:pointer;z-index:2}
+.adh{position:sticky;top:0;z-index:5;background:var(--panel);display:flex;gap:14px;align-items:center;padding:16px 0 10px}
+.adq{flex:1;position:relative}.adq .ic{position:absolute;left:15px;top:50%;transform:translateY(-50%);color:var(--muted)}.adq input{width:100%;box-sizing:border-box;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;font:inherit;font-size:17px;padding:13px 14px 13px 44px}
+.addto{position:sticky;top:73px;z-index:5;background:var(--panel);margin:0 -18px;padding:2px 18px 12px}
+.adl{display:block;font-size:13.5px;color:var(--muted);margin:4px 0 6px}
+.adr{display:grid;grid-template-columns:48px minmax(0,1fr) 44px;gap:13px;align-items:center;padding:7px 0}
+.adp{border:0;padding:0;background:none;cursor:pointer}.adp .poster{border-radius:6px;--fs:6px}
+.adt{border:0;background:none;text-align:left;padding:0;color:var(--ink);font:inherit;display:grid;gap:1px;cursor:pointer;min-width:0}.adt b{font-size:16px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.adt>span{font-size:13.5px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.adm{display:flex;gap:10px}.adm i,.adm em{font-style:normal}.adm i{color:var(--gold)}.adm .pk{color:#FF8FB0}
+.adb{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--accent);background:transparent;color:var(--accent);display:grid;place-items:center;cursor:pointer;transition:background .15s}.adb.on{background:var(--good);border-color:var(--good);color:#fff}.adb:not(.on):hover{background:var(--accent);color:var(--accent-ink)}
+.adx{color:var(--muted);font-size:14px;margin:12px 0 0}
+.tshh{display:grid;grid-template-columns:104px minmax(0,1fr);gap:16px;align-items:center;margin-bottom:16px}.tshh>div{display:grid;gap:5px}.tshh h3{font-size:29px;line-height:1;padding-right:30px}.tshh .poster{border-radius:10px;--fs:9px}
+.tshv{display:grid;gap:5px;margin-top:4px;font-size:14px}.tshv .av{margin-right:2px}
+.tshvote{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:10px}.tshvote button{border:1px solid var(--line);background:var(--bg2);color:var(--ink);border-radius:13px;padding:12px;font:inherit;font-weight:600;cursor:pointer}.tshvote button[aria-pressed="true"]{border-color:var(--gold);box-shadow:inset 0 0 0 1px var(--gold)}
+.tshb{display:grid;gap:9px}.btn.wide{width:100%;padding:13px;border-radius:13px;font-size:16px}.tshl{display:flex;justify-content:space-between;padding-top:4px}
+.tshrate{display:grid;justify-items:center;gap:6px;padding:6px 0 14px;text-align:center}.tshrate b{font-family:var(--f-display);font-size:24px}
+.cardus{margin-top:10px}
+
+/* lists: smaller covers so more fit */
+.lgrid{grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:14px}
+.lcard .lban{height:158px}.lcard .lban .fan .poster,.lcard .lban .fan .ghost{width:56px;flex-basis:56px}.lcard .lban .lname{font-size:calc(27px * var(--lfs))}.lbody{padding:9px 14px;font-size:14px}
+.lbody{flex-wrap:nowrap}.lbody>.muted{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.lbody .shppl{flex:none;padding-left:6px}
+.panels{margin-top:6px}
+
+@media (max-width:760px){
+  .nav{padding:6px 10px calc(6px + env(safe-area-inset-bottom,0px));align-items:center;border-top:0;box-shadow:0 -10px 30px rgba(0,0,0,.28)}
+  .nav button{padding:5px 8px;font-size:11.5px;min-width:58px;align-items:center}.nav svg{width:22px;height:22px}
+  .nav button[aria-current="page"]{background:none;color:var(--accent)}
+  .nav .navadd{min-width:0;width:54px;height:54px;border-radius:50%;justify-content:center;font-size:0;padding:0;margin-top:-20px;box-shadow:0 8px 20px rgba(0,0,0,.45),0 0 0 5px var(--bg)}.nav .navadd svg{width:26px;height:26px}
+}
+@media (max-width:600px){
+  .stage{--sh:338px;border-radius:20px;margin:0 -4px}.scr{width:84%;gap:13px;padding:12px;top:40px;height:calc(var(--sh) - 112px)}.scr .poster{height:auto;width:112px}.scr.none{padding:16px}.drape{width:24px}
+  .scrt h2{font-size:25px}.scrt p{font-size:13.5px}
+  .grid,.rgrid,.tgrid,#view-seen .grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 10px}
+  .card .ct,.rc .t,.tc .t{font-size:13px}.card .cs,.tc .f{font-size:12px}.card .sc.imdb{font-size:12px}
+  .cbtn,.rcp .cbtn{width:28px;height:28px}.cbtn svg{width:14px;height:14px}
+  .cquick .btn.gold,.rc .acts .btn{width:32px;height:32px!important}.cquick,.rc .acts{top:calc(150cqw - 37px)}.rgrid .rc .acts .btn{width:32px;height:32px!important}
+  .row .rc,.row .cardw,.row .tc{flex-basis:112px}
+  .duo h2{font-size:26px}.duob .btn{flex:1}
+  .bsheet{padding:0;align-items:flex-end}.bs{width:100%;max-height:90dvh;border-radius:24px 24px 0 0;border-bottom:0;padding-bottom:calc(22px + env(safe-area-inset-bottom,0px))}.bs.tall{height:92dvh;max-height:92dvh}
+  .lgrid{grid-template-columns:1fr 1fr;gap:10px}.lcard{border-radius:16px}.lcard .lban{height:128px;padding:12px}.lcard .lban .fan .poster,.lcard .lban .fan .ghost{width:40px;flex-basis:40px;margin-left:-16px}.lcard .lban .fan{right:10px;top:12px}.lcard .lban .lname{font-size:calc(21px * var(--lfs))}.lbody{padding:8px 11px;font-size:12.5px}.lbody .acts{display:none}.ls-christmas::after{height:22px}
+  .lhero{padding:20px}.lhero .lname{font-size:calc(38px * var(--lfs))}
+  .sub{gap:18px}.fgrid2{grid-template-columns:1fr 1fr}
+}
+@media (prefers-reduced-motion:reduce){.sbulbs::before,.sbulbs::after,.bs,.bsheet{animation:none}}
+
+.toast{background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:13px 17px;width:max-content;max-width:min(560px,92vw);flex-wrap:wrap;gap:6px 16px;box-shadow:0 14px 44px rgba(0,0,0,.5)}
+.toast>span{flex:0 1 auto}.toast button{padding:3px 0;font-size:15px}
+.scrt h2{padding-bottom:.12em}
+@media (max-width:600px){.toast{left:12px;right:12px;transform:none;width:auto;max-width:none;bottom:calc(98px + env(safe-area-inset-bottom,0px));justify-content:space-between}body:has(.bsheet) .toast,body:has(.modal) .toast,body:has(.pop.sheet) .toast{bottom:auto;top:calc(12px + env(safe-area-inset-top,0px))}}
+@media (min-width:761px){.nav .navadd{order:9;margin-left:10px;padding:8px 18px}.hs .row{margin-right:0;padding-right:0}}
 </style>
 </head>
 <body>
@@ -960,13 +1133,10 @@ textarea.bulk{width:100%;min-height:180px;border:1px solid var(--line);border-ra
     <button class="brand" type="button" data-go="home" aria-label="Front Row home"><i></i>Front <span>Row</span></button>
     <nav class="nav" aria-label="Sections">
       <button type="button" data-go="home" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg>Home</button>
-      <button type="button" data-go="library"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="10" rx="1.5"/><rect x="14" y="3" width="7" height="10" rx="1.5"/><path d="M3 17h18M3 21h12"/></svg>Watchlist</button>
-      <button type="button" data-go="seen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg>Seen</button>
+      <button type="button" data-go="library"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="10" rx="1.5"/><rect x="14" y="3" width="7" height="10" rx="1.5"/><path d="M3 17h18M3 21h12"/></svg>Library</button>
+      <button type="button" class="navadd" data-addopen="" aria-label="Add a film or show"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Add</button>
+      <button type="button" data-go="together"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><circle cx="17" cy="9" r="2.6"/><path d="M16 14.6c2.6.1 4.6 1.8 5.4 4.9"/></svg>Together</button>
       <button type="button" data-go="discover"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></svg>Discover</button>
-      <button type="button" data-go="lists"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13"/><circle cx="3.5" cy="6" r="1"/><circle cx="3.5" cy="12" r="1"/><circle cx="3.5" cy="18" r="1"/></svg>Lists</button>
-      <button type="button" data-go="friends"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><circle cx="17" cy="9" r="2.6"/><path d="M16 14.6c2.6.1 4.6 1.8 5.4 4.9"/></svg>Friends</button>
-      <button type="button" data-go="tonight" class="dsk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9a2 2 0 0 0 0 6v3h18v-3a2 2 0 0 1 0-6V6H3z"/><path d="M14 6v12" stroke-dasharray="2 2.5"/></svg>Tonight</button>
-      <button type="button" data-go="stats" class="dsk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Stats</button>
     </nav>
     <div class="tbr">
       <button class="pillbtn" type="button" id="install-btn" hidden><svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1v9m0 0L4.5 6.5M8 10l3.5-3.5M2 12v2h12v-2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="bl">Install</span></button>
@@ -1007,6 +1177,7 @@ textarea.bulk{width:100%;min-height:180px;border:1px solid var(--line);border-ra
   <main id="view-tv" hidden></main>
   <main id="view-shared" hidden></main>
   <main id="view-wrap" hidden></main>
+  <main id="view-together" hidden></main>
   <main id="view-friends" hidden></main>
   <main id="view-friend" hidden></main>
   <main id="view-lists" hidden></main>
@@ -1020,6 +1191,8 @@ textarea.bulk{width:100%;min-height:180px;border:1px solid var(--line);border-ra
     <span class="mono" style="font-size:10.5px">Posters and details from Wikipedia and Wikidata · v<span id="ver"></span></span>
   </footer>
 </div>
+<div id="tsh-root"></div>
+<div id="add-root"></div>
 <div id="modal-root"></div>
 <div id="pop-root"></div>
 <input type="file" id="poster-file" accept="image/*" hidden>
@@ -1076,7 +1249,8 @@ textarea.bulk{width:100%;min-height:180px;border:1px solid var(--line);border-ra
     delete lib.deleted[it.id];
     commit();
     const undoFn = undo ? () => { if (before) upsert({ ...before }); else removeItem(it.id); } : null;
-    if (before && before.status !== "watched" && it.status === "watched" && offerOffLists(it, msg, undoFn)) return;
+    try { pushTog(before, it); } catch {}
+    if (!quietOff && before && before.status !== "watched" && it.status === "watched" && offerOffLists(it, msg, undoFn)) return;
     if (msg) toast(msg, undoFn);
   }
   // seen it → take it off the lists it was waiting on (private lists lose it; shared lists mark it watched by you)
@@ -1096,7 +1270,8 @@ textarea.bulk{width:100%;min-height:180px;border:1px solid var(--line);border-ra
       return cur;
     };
     if (mode === "always") { const was = doIt(); toast(`${msg || it.title + ": seen"} · taken off ${label}`, () => { if (was) { const i = lib.items.findIndex(x => x.id === was.id); if (i >= 0) { lib.items[i] = { ...lib.items[i], lists: was.lists, listAdded: was.listAdded, updatedAt: Date.now() }; commit(); } } undoFn?.(); }); return true; }
-    toast(msg || `${it.title}: seen`, undoFn, [[`Take off ${label}`, () => { doIt(); toast(`Taken off ${label}`); }]]);
+    const pair = partner() && togFind(k);
+    toast(msg || `${it.title}: seen`, undoFn, [...(pair && !togSeen(pair) ? [[`With ${pName()}`, () => { const p = partner(), d = todayISO(); togMutate(k, y => { y.w = { ...y.w, [me]: d, [p.user_id]: d }; y.wb = me; delete y.st; }, `Marked as watched together`); }]] : []), ...(mine.length || !pair ? [[`Take off ${label}`, () => { doIt(); toast(`Taken off ${label}`); }]] : [["Just me", () => doIt()]])]);
     return true;
   }
   function removeItem(id, msg){
@@ -1534,20 +1709,6 @@ textarea.bulk{width:100%;min-height:180px;border:1px solid var(--line);border-ra
 
   // ================= marquee =================
   function renderMarquee(){
-    const L = items(), c = s => L.filter(x => x.status === s).length;
-    $("#tally").innerHTML = [["want","To watch"],["watching","Watching"],["watched","Seen"]].map(([k, l]) => `<div class="tick"><b>${c(k)}</b><span>${l}</span></div>`).join("");
-    const playing = L.filter(x => x.status === "watching").sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0)).map(x => x.title);
-    const next = L.filter(x => x.status === "want").sort((a, b) => (b.priority ? 1 : 0) - (a.priority ? 1 : 0) || (b.updatedAt || 0) - (a.updatedAt || 0)).map(x => x.title);
-    let words, lead;
-    if (playing.length) { lead = "NOW SHOWING"; words = playing.slice(0, 3); }
-    else if (next.length) { lead = "COMING SOON"; words = next.slice(0, 3); }
-    else { lead = "TONIGHT"; words = ["YOUR WATCHLIST STARTS HERE"]; }
-    const tile = (w, red) => `<span class="w">${[...w.toUpperCase()].map((ch, i) => ch === " " ? `<span class="c">&nbsp;</span>` : `<span class="c${red ? " red" : ""}" style="--r:${(hashNum(w + i, 7) - 3) * .5}deg;--y:${(hashNum(w + i + "y", 3) - 1)}px">${esc(ch)}</span>`).join("")}</span>`;
-    $("#board").innerHTML = tile(lead, true) + words.map(w => `<span class="sep">★</span>` + w.split(/\s+/).slice(0, 6).map(x => tile(x)).join("")).join("");
-    const want = L.filter(x => x.status === "want"), left = want.concat(L.filter(x => x.status === "watching")).reduce((s, x) => s + remainingHours(x), 0);
-    const wm = want.filter(x => x.type !== "tv").length, wt = want.length - wm;
-    const parts = [wm ? `${wm} film${wm === 1 ? "" : "s"}` : "", wt ? `${wt} series` : ""].filter(Boolean);
-    $("#tagline").textContent = !L.length ? "Every film and series you mean to see." : parts.length ? `${parts.join(" and ")} waiting${left >= 1 ? ` · about ${fmtH(left)} of watching ahead` : ""}.` : "Your watchlist is clear. Time to find something new.";
   }
 
   // ================= now watching =================
@@ -1579,7 +1740,9 @@ textarea.bulk{width:100%;min-height:180px;border:1px solid var(--line);border-ra
     const it = items().find(x => x.id === id); if (!it) return;
     const d = todayISO(), log = (it.log || []).map(l => ({ ...l })), same = log.find(l => l.d === d);
     if (same) same.n += 1; else log.push({ d, n: 1 });
-    const out = { ...it, paused: false, episode: num(it.episode) + 1, season: num(it.season) || 1, watchedEps: epsWatched(it) + 1, log, started: it.started || d };
+    let es = num(it.season) || 1, en = num(it.episode) + 1; const cap = Array.isArray(it.seasonEps) ? num(it.seasonEps[es - 1]) : 0;
+    if (cap && en > cap && num(it.seasonEps[es])) { es++; en = 1; }
+    const out = { ...it, paused: false, episode: en, season: es, watchedEps: epsWatched(it) + 1, log, started: it.started || d };
     if (Array.isArray(it.epsSeen)) out.epsSeen = [...new Set([...it.epsSeen, `${out.season}-${out.episode}`])];
     if (btn && !reduceMotion) { const r = btn.getBoundingClientRect(), f = document.createElement("div"); f.className = "plus"; f.textContent = `E${out.episode}`; f.style.left = (r.left + r.width / 2 - 12) + "px"; f.style.top = (r.top - 6) + "px"; document.body.append(f); setTimeout(() => f.remove(), 900); }
     upsert(out, `${it.title}: S${out.season} E${out.episode} watched`, true);
@@ -1632,8 +1795,8 @@ textarea.bulk{width:100%;min-height:180px;border:1px solid var(--line);border-ra
     el.innerHTML = h;
   }
   async function runSearch(q, scroll = true){
-    q = String(q || "").trim(); if (!q) return;
-    res = { q, items: [], person: null, works: null, state: "loading", err: "", step: 0, next: 0, seriesDone: [], moreBusy: false, noMore: false }; resType = $("#qtype").value || "all"; resMin = ""; resSort = "match"; $("#q").value = q;
+    q = String(q || "").trim(); if (!q) return; if (view !== "discover") go("discover");
+    res = { q, items: [], person: null, works: null, state: "loading", err: "", step: 0, next: 0, seriesDone: [], moreBusy: false, noMore: false }; resType = "all"; resMin = ""; resSort = "match"; $("#q").value = q;
     searchCtl?.abort(); searchCtl = new AbortController(); const sig = searchCtl.signal;
     renderResults();
     if (scroll) $("#results").scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
@@ -1674,6 +1837,7 @@ textarea.bulk{width:100%;min-height:180px;border:1px solid var(--line);border-ra
     const have = findSame(r); if (have) { toast(`${r.title} is already in your library`); return; }
     const it = addFrom(r, st, extra);
     renderResults();
+    if (st === "want" && partner() && !togFind(shKey(r))) toast(`Added ${r.title}`, () => removeItem(it.id), [[`With ${pName()} too`, () => addShared("us", r)]]);
     if (st === "watched" && addMode !== "watched") openCard(it, { hint: "How was it? Rate it while it's fresh." });
     else if (st === "watched") toast(`${r.title} is in Seen it. Rate it right there.`, () => removeItem(it.id));
   }
@@ -1806,9 +1970,9 @@ textarea.bulk{width:100%;min-height:180px;border:1px solid var(--line);border-ra
     if (it.fav && it.status === "watched") extra += `<span class="ribbon fav">♥ Favourite</span>`;
     if (it.status !== "watched" && it.status !== "dropped") extra += svcBadge(it);
     if (it.status === "watched" && !opt.rate && !opt.quick) extra += `<span class="stub"><span>${it.finished ? esc(/^\d{4}$/.test(it.finished) ? it.finished : fmtDate(it.finished).replace(/ \d{4}$/, "")) : "Seen"}</span><span class="st">${starTxt(it.rating)}</span></span>`;
-    const sub = it.type === "tv" ? (it.seasons ? `${it.seasons} season${it.seasons > 1 ? "s" : ""}` : "Series") : (fmtRun(it.runtime) || "Film");
+    const sub = (it.genres || []).length ? gName(it.genres[0]) : it.type === "tv" ? "Series" : "";
     const right = it.status === "watching" && it.type === "tv" ? `<span class="mono" style="font-size:11px">S${num(it.season) || 1}·E${num(it.episode)}</span>` : it.imdb ? `<span class="sc imdb">${Number(it.imdb).toFixed(1)}</span>` : "";
-    return `<button class="card" type="button" data-open="${esc(it.id)}">${posterHTML(it, { extra })}<span class="ct">${esc(it.title)}${listDots(it)}</span><span class="cs"><span>${esc([it.year, sub].filter(Boolean).join(" · "))}</span>${right}</span>${(it.genres || []).length ? `<span class="cg">${esc([...new Set(it.genres.map(gName))].slice(0, 2).join(" · "))}</span>` : ""}${it.status === "watching" && it.type === "tv" && tvProgress(it) ? `<span class="mini"><span style="width:${tvProgress(it)}%"></span></span>` : ""}${(view === "library" && statusF === "all") || (view === "list" && lpStatus === "all") ? `<span><span class="pill ${it.status}">${esc(STATUS[it.status])}</span></span>` : ""}</button>`;
+    return `<button class="card" type="button" data-open="${esc(it.id)}">${posterHTML(it, { extra })}<span class="ct">${esc(it.title)}${listDots(it)}</span><span class="cs"><span>${esc([it.year, sub].filter(Boolean).join(" · "))}</span>${right}</span>${it.status === "watching" && it.type === "tv" && tvProgress(it) ? `<span class="mini"><span style="width:${tvProgress(it)}%"></span></span>` : ""}${(view === "library" && statusF === "all") || (view === "list" && lpStatus === "all") ? `<span><span class="pill ${it.status}">${esc(STATUS[it.status])}</span></span>` : ""}</button>`;
   }
   function emptyHTML(){
     if (!items().length) return `<div class="empty"><h3>The house lights are up</h3><span class="serif">Search above for anything you've been meaning to watch.</span><div class="chips">${SUGGEST.map(s => `<button class="chip" type="button" data-q="${esc(s)}">${esc(s)}</button>`).join("")}</div></div>`;
@@ -2043,8 +2207,9 @@ textarea.bulk{width:100%;min-height:180px;border:1px solid var(--line);border-ra
       ${it?.status === "watched" ? `<div class="prate"><span class="lbl">Your rating</span>${rateHTML(it)}</div>` : ""}
       ${it?.status === "watched" && it.year && it.year <= new Date().getFullYear() ? `<button class="prow" type="button" data-relyear="${esc(it.id)}"><span class="sw">📅</span><span class="pn">Watched when it came out (${it.relInfo?.general?.length > 4 ? esc(fmtRel(it.relInfo.general)) : it.year})</span><span class="ck">${String(it.finished) === String(it.year) ? "✓" : ""}</span></button>` : ""}
       ${t.type === "tv" ? `<button class="prow" type="button" data-popstop><span class="sw">📍</span><span class="pn">${it?.status === "watching" ? `Where I stopped${it.episode ? ` (S${num(it.season) || 1} E${num(it.episode)})` : ""}` : "I've started this: pick where I stopped"}</span><span class="ck">›</span></button>${it?.status === "watching" ? `<button class="prow" type="button" data-poppause aria-pressed="${!!it.paused}"><span class="sw">⏸</span><span class="pn">On a break, continue later</span><span class="ck">${it.paused ? "✓" : ""}</span></button>` : ""}` : ""}
+      ${partner() ? (() => { const x = togFind(shKey(t)), on = !!x && !togSeen(x) && x.v?.[meId()] === 1; return `<button class="prow" type="button" data-popus aria-pressed="${on}"><span class="sw star">💞</span><span class="pn">Watch with ${esc(pName())}</span><span class="ck">${on ? "✓" : ""}</span></button>`; })() : ""}
       <button class="prow" type="button" data-poppri aria-pressed="${!!it?.priority}"><span class="sw star">★</span><span class="pn">Must see</span><span class="ck">${it?.priority ? "✓" : ""}</span></button>
-      ${shr.lists.length ? `<div><span class="lbl">Shared lists</span><div class="plist">${shr.lists.map(l => { const on = (l.data?.items || []).some(x => x.k === shKey(t)); return `<button class="prow" type="button" data-popshared="${esc(l.id)}" aria-pressed="${on}"><span class="sw lban ls ls-${esc(l.data?.style || "velvet")}"></span><span class="pn">👥 ${esc(l.data?.name || "Shared")}</span><span class="ck">${on ? "✓" : ""}</span></button>`; }).join("")}</div></div>` : ""}
+      ${shr.lists.some(l => !l.data?.main) ? `<div><span class="lbl">Shared lists</span><div class="plist">${shr.lists.filter(l => !l.data?.main).map(l => { const on = (l.data?.items || []).some(x => x.k === shKey(t)); return `<button class="prow" type="button" data-popshared="${esc(l.id)}" aria-pressed="${on}"><span class="sw lban ls ls-${esc(l.data?.style || "velvet")}"></span><span class="pn">👥 ${esc(l.data?.name || "Shared")}</span><span class="ck">${on ? "✓" : ""}</span></button>`; }).join("")}</div></div>` : ""}
       <div><span class="lbl">Lists</span><div class="plist">${lists().map(l => { const on = (it?.lists || []).includes(l.id); return `<button class="prow" type="button" data-poplist="${esc(l.id)}" aria-pressed="${on}"><span class="sw lban ls ls-${styleOf(l)}"></span><span class="pn">${l.emoji ? esc(l.emoji) + " " : ""}${esc(l.name)}</span><span class="ck">${on ? "✓" : ""}</span></button>`; }).join("")}</div>
         <form class="popnew" id="popnew"><input placeholder="New list…" maxlength="60" aria-label="New list name"><button class="btn small" type="submit">Create</button></form></div>
       <div class="popf">${it ? `<button class="btn small" type="button" data-open="${esc(it.id)}">Open details</button><button class="btn small" type="button" data-chposter="${esc(it.id)}">Change poster</button>` : `<button class="btn small" type="button" data-preview="${esc(pop.key)}">More details</button>`}</div></div>`;
@@ -2334,7 +2499,7 @@ textarea.bulk{width:100%;min-height:180px;border:1px solid var(--line);border-ra
     const dist = [1, 1.5, 2, 2.5, 3, 3.5, 4, 4.5, 5].map(r => [r, rated.filter(x => Number(x.rating) === r).length]), rmax = Math.max(1, ...dist.map(d => d[1]));
     const byG = {}; rated.forEach(x => (x.genres || []).forEach(g => { (byG[g] = byG[g] || []).push(Number(x.rating)); }));
     const gbest = Object.entries(byG).filter(([, a]) => a.length >= 2).map(([g, a]) => [g, a.reduce((s, x) => s + x, 0) / a.length, a.length]).sort((a, b) => b[1] - a[1]).slice(0, 6);
-    v.innerHTML = `<div class="sechead" style="margin-bottom:10px"><h2>Box office</h2><span class="serif">Your viewing, by the numbers</span></div>
+    v.innerHTML = `${libTabs("stats")}
       ${wrapYears().length ? `<button class="wrapcta" type="button" data-wrap="${wrapYears()[0]}"><span>🎬</span><b>Your ${wrapYears()[0]} wrap-up</b><em>Your year at the movies, slide by slide →</em></button>` : ""}
       <div class="seg" role="tablist" style="margin-bottom:14px">${[["all", "Everything"], ["movie", "🎬 Films"], ["tv", "📺 TV shows"]].map(([k, t]) => `<button type="button" data-stt="${k}" aria-pressed="${stT === k}">${t}</button>`).join("")}</div>
       <div class="kpis">
@@ -3400,11 +3565,11 @@ textarea.bulk{width:100%;min-height:180px;border:1px solid var(--line);border-ra
       soc.state = "ready"; soc.at = Date.now(); loadShared();
       if (soc.incoming.length && !loadSocial.told) { loadSocial.told = 1; toast(`${soc.incoming.map(f => "@" + f.handle).join(", ")} wants to be friends. Accept on the Friends page.`); }
       setTimeout(joinFlow, 300);
-      const dot = $(".nav [data-go='friends']"); if (dot) dot.classList.toggle("hasnew", soc.incoming.length > 0);
+      paintTogDot();
       publishShelf();
     } catch (e) { soc.state = isMissing(e) ? "setup" : "error"; soc.err = e?.message || "Something went wrong."; }
     clearTimeout(slow);
-    if (view === "friends") renderFriends(); else if (view === "friend") renderFriend(); else if (view === "home") renderHome();
+    if (view === "friends") renderFriends(); else if (view === "friend") renderFriend(); else if (view === "home") renderHome(); else if (view === "together") renderTogether();
   }
   async function joinFlow(){
     const h = lsGet("front-row-join", ""); if (!h) return;
@@ -3604,25 +3769,39 @@ textarea.bulk{width:100%;min-height:180px;border:1px solid var(--line);border-ra
   async function loadShared(){
     if (!C() || !U()) return;
     const { data, error } = await C().from("fr_shared").select("id, owner, members, data, updated_at").order("updated_at", { ascending: false });
-    if (error) { shr.state = isMissing(error) ? "setup" : "error"; shr.err = error.message; } else { shr.lists = data || []; shr.state = "ready"; setTimeout(upgradeLooks, 50); }
+    if (error) { shr.state = isMissing(error) ? "setup" : "error"; shr.err = error.message; } else { shr.lists = (data || []).map(withPend); shr.state = "ready"; setTimeout(upgradeLooks, 50); }
     shr.at = Date.now();
-    if (view === "lists") renderLists(); else if (view === "shared") renderShared(); else if (view === "friend") renderFriend();
+    if (view === "lists") renderLists(); else if (view === "friend") renderFriend(); else repaintTog();
+    if (ads) paintAdd(); if (!error) pullTog().catch(() => {});
   }
   const shKey = x => x.wikidata || x.q || x.imdbId || x.i || ("t:" + norm(x.title || x.t || "") + ":" + (x.year || x.y || ""));
   const shItem = x => ({ k: shKey(x), t: x.title, ty: x.type === "tv" ? "t" : "m", y: x.year || 0, p: x.poster && !String(x.poster).startsWith("data:") ? x.poster : "", i: x.imdbId || "", q: x.wikidata || "", g: (x.genres || []).slice(0, 3), c: x.creator || "", by: meId(), at: Date.now(), v: { [meId()]: 1 }, w: {} });
   const shMembers = l => [l.owner, ...(l.members || [])].filter((v, i, a) => v && a.indexOf(v) === i);
-  async function shMutate(id, fn, msg){
-    const { data: row, error } = await C().from("fr_shared").select("id, owner, members, data, updated_at").eq("id", id).maybeSingle();
-    if (error || !row) { toast(error?.message || "That shared list is gone"); return loadShared(); }
-    const d = fn(JSON.parse(JSON.stringify(row.data || {})), row); if (!d) return;
-    d.items = d.items || [];
-    const now = new Date().toISOString();
-    const { error: e2 } = await C().from("fr_shared").update({ data: d, updated_at: now }).eq("id", id);
-    if (e2) return toast(e2.message);
-    row.data = d; row.updated_at = now; shr.lists = [row, ...shr.lists.filter(l => l.id !== id)];
-    if (msg) toast(msg);
-    if (view === "shared") renderShared(); else if (view === "lists") renderLists(); else if (view === "friend") renderFriend();
-    if (pop) renderPop();
+  let shQ = Promise.resolve();
+  const pend = {};   // changes still being saved, shown on top of what the server last said
+  const withPend = row => { for (const f of pend[row.id] || []) { const d = f(JSON.parse(JSON.stringify(row.data || {})), row); if (d) row = { ...row, data: d }; } return row; };
+  function shMutate(id, fn, msg){
+    (pend[id] = pend[id] || []).push(fn);
+    const at = shr.lists.findIndex(l => l.id === id); if (at >= 0) { const d = fn(JSON.parse(JSON.stringify(shr.lists[at].data || {})), shr.lists[at]); if (d) shr.lists[at] = { ...shr.lists[at], data: d }; }
+    const drop = () => { const i = pend[id].indexOf(fn); if (i >= 0) pend[id].splice(i, 1); };
+    const run = shQ.then(() => shSave(id, fn, msg, drop)).catch(e => { drop(); toast(navigator.onLine ? "Couldn't save that. Try again." : "You're offline. Shared lists need a connection."); loadShared().catch(() => {}); }).finally(drop);
+    shQ = run; return run;
+  }
+  async function shSave(id, fn, msg, drop){
+    for (let a = 0; a < 4; a++) {
+      const { data: row, error } = await C().from("fr_shared").select("id, owner, members, data, updated_at").eq("id", id).maybeSingle();
+      if (error) throw error; if (!row) { toast("That shared list is gone"); return loadShared(); }
+      const d = fn(JSON.parse(JSON.stringify(row.data || {})), row); if (!d) return;
+      d.items = d.items || [];
+      const now = new Date().toISOString();
+      const { data: saved, error: e2 } = await C().from("fr_shared").update({ data: d, updated_at: now }).eq("id", id).eq("updated_at", row.updated_at).select("id, owner, members, data, updated_at");
+      if (e2) throw e2; if (!saved?.length) continue;
+      drop(); const at = shr.lists.findIndex(l => l.id === id), nr = withPend(saved[0]); if (at >= 0) shr.lists[at] = nr; else shr.lists.unshift(nr);
+      if (msg) toast(msg);
+      if (view === "lists") renderLists(); else if (view === "friend") renderFriend(); else repaintTog();
+      if (pop) renderPop(); return;
+    }
+    throw new Error("busy");
   }
   const NEWLOOK = [[/christmas|xmas|holiday|santa|božić|bozic|karácsony|advent|festive/i, "christmas"], [/horror|scary|slasher|fright|terror|gore/i, "slasher"], [/musical|broadway/i, "musical"], [/classic|golden age|old hollywood/i, "golden"]];
   function upgradeLooks(){
@@ -3633,8 +3812,8 @@ textarea.bulk{width:100%;min-height:180px;border:1px solid var(--line);border-ra
     for (const l of shr.lists) { const w = want(l.data?.name); if (!w || done["s:" + l.id] || l.data?.style === w) continue; done["s:" + l.id] = 1; shMutate(l.id, d => { d.style = w; return d; }); }
     lsSet("front-row-looks2", done);
   }
-  async function createShared(name, style, members, its){
-    const { data, error } = await C().from("fr_shared").insert({ owner: meId(), members, data: { name, style, items: its || [] } }).select("id, owner, members, data, updated_at").maybeSingle();
+  async function createShared(name, style, members, its, extra){
+    const { data, error } = await C().from("fr_shared").insert({ owner: meId(), members, data: { name, style, items: its || [], ...(extra || {}) } }).select("id, owner, members, data, updated_at").maybeSingle();
     if (error) { if (isMissing(error)) { shr.state = "setup"; toast("Shared lists need a one-time setup first. It's on the Lists page."); go("lists"); } else toast(error.message); return null; }
     shr.lists.unshift(data); return data;
   }
@@ -3840,7 +4019,7 @@ textarea.bulk{width:100%;min-height:180px;border:1px solid var(--line);border-ra
     }).catch(() => {});
     if (moreFor) worksOf(moreFor, ctl.signal).then(w => { if (!draft || ctl.signal.aborted) return; moreList = w.filter(x => x.wikidata !== draft.wikidata).slice(0, 14); const el = $("#more-row"); if (el) el.outerHTML = moreHTML(); rateList(moreList, ctl.signal).then(ch => { if (ch && draft) { const e2 = $("#more-row"); if (e2) e2.outerHTML = moreHTML(); } }).catch(() => {}); }).catch(() => { moreList = []; const el = $("#more-row"); if (el) el.outerHTML = moreHTML(); });
   }
-  function closeModal(){ stp = null; if (pp) { pp.ctl.abort(); pp = null; } const wasAdder = adder, wasLe = le; $("#modal-root").innerHTML = ""; draft = null; adder = null; le = null; adderCtl?.abort(); closePop(); if (wasAdder && view === "list") renderListPage(); if (wasAdder && view === "lists") renderLists(); moreCtl?.abort(); document.removeEventListener("keydown", escClose); document.body.style.overflow = ""; }
+  function closeModal(){ stp = null; if (pp) { pp.ctl.abort(); pp = null; } const wasAdder = adder, wasLe = le; $("#modal-root").innerHTML = ""; draft = null; adder = null; le = null; adderCtl?.abort(); closePop(); if (wasAdder && view === "list") renderListPage(); if (wasAdder && view === "lists") renderLists(); moreCtl?.abort(); document.removeEventListener("keydown", escClose); document.body.style.overflow = ads ? "hidden" : ""; if (ads) paintAdd(); }
   function escClose(e){ if (e.key === "Escape") { if (pop) return closePop(); if (pp) return closePicker(); closeModal(); } }
   function moreHTML(){
     if (!moreFor) return "";
@@ -3870,6 +4049,7 @@ textarea.bulk{width:100%;min-height:180px;border:1px solid var(--line);border-ra
           <div style="margin-top:8px">${scoresHTML(d)}</div>
           ${d.creator || d.cast?.length ? `<div class="people">${d.creator ? `${tv ? "Created by" : "Directed by"} <b>${esc(d.creator)}</b>` : ""}${d.creator && d.cast?.length ? "<br>" : ""}${d.cast?.length ? `With <b>${esc(d.cast.join(", "))}</b>` : ""}</div>` : ""}
           ${links.length ? `<div class="links">${links.join("")}</div>` : ""}
+          ${partner() && d.title ? (() => { const x = togFind(shKey(d)); return `<button class="btn small cardus" type="button" data-cardus>${x && !togSeen(x) && x.v?.[meId()] === 1 ? `💞 On your list with ${esc(pName())}` : x && togSeen(x) ? "💞 Watched together" : `💞 Watch with ${esc(pName())}`}</button>`; })() : ""}
         </div></div></div>
       <div class="mbody">
         <div id="trailer" hidden></div>
@@ -4016,7 +4196,7 @@ alter publication supabase_realtime add table public.${TABLE};`;
     function unsubscribe(){ if (chan) { try { client.removeChannel(chan); } catch {} chan = null; } }
     function schedule(){ if (!user) return; clearTimeout(timer); timer = setTimeout(pull, 1200); }
     addEventListener("online", () => pull());
-    document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") { pull(); if (user && (view === "shared" || view === "lists")) setTimeout(loadShared, 500); if (Date.now() - (newEps?.at || 0) > 30 * 6e4) checkNewEpisodes(); } });
+    document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") { pull(); if (user && ["shared", "lists", "together", "home"].includes(view)) setTimeout(loadShared, 500); if (Date.now() - (newEps?.at || 0) > 30 * 6e4) checkNewEpisodes(); } });
 
     let authMode = "in", authMsg = "", joinFrom = "";
     function openJoin(h){ joinFrom = h; authMode = "up"; authMsg = ""; open(); }
@@ -4098,6 +4278,7 @@ alter publication supabase_realtime add table public.${TABLE};`;
     const cur = lsGet(LS_THEME, "auto");
     $("#modal-root").innerHTML = `<div class="scrim" data-scrim><div class="modal narrow" role="dialog" aria-modal="true" aria-label="Settings">
       <div class="sechead"><h3 style="font-size:28px">Settings</h3><button class="btn small" type="button" data-mclose>Close</button></div>
+      <div class="duob" style="margin:0"><button class="btn" type="button" data-syncopen>Account and sync</button><button class="btn" type="button" data-go="friends">Friends</button></div>
       <div><span class="lbl">Theme</span><div class="themes">${[["auto","Match my device","linear-gradient(90deg,#F2EADD 50%,#100809 50%)"],["velvet","Velvet","#100809"],["matinee","Matinee","#F2EADD"],["drivein","Drive-in","radial-gradient(circle at 30% 30%,#3EE6C8 0 18%,#0A0E24 22%)"],["deco","Art deco palace","conic-gradient(#D4AF37 0 25%,#0D0B08 0 50%,#D4AF37 0 75%,#0D0B08 0)"],["vhs","VHS rental store","linear-gradient(135deg,#1238B0 60%,#FFD400 60%)"]].map(([k, l, c]) => `<button type="button" data-theme-set="${k}" aria-pressed="${cur === k}"><i style="background:${c}"></i>${l}</button>`).join("")}</div></div>
       <div><span class="lbl">My streaming services</span><div class="svcpick">${SERVICES.map(([id, n, c]) => `<button type="button" data-svc="${id}" style="--c:${c}" aria-pressed="${prefs().services.includes(id)}">${esc(n)}</button>`).join("")}</div>
         <div class="ppq" style="margin-top:8px;align-items:center"><span class="note">Country</span><select class="sel" id="svc-country">${COUNTRIES.map(([k, n]) => `<option value="${k}" ${prefs().country === k ? "selected" : ""}>${FLAG(k)} ${n}</option>`).join("")}</select></div>
@@ -4148,35 +4329,401 @@ alter publication supabase_realtime add table public.${TABLE};`;
     if (n && items().some(x => !x.poster && !x.lookedUp)) { go("library"); statusF = "all"; renderLibrary(); fillMissing(); }
   }
 
+  const ICON = {"plus": "<svg class=\"ic\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 5v14M5 12h14\"/></svg>", "check": "<svg class=\"ic\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m5 12.5 4.5 4.5L19 7\"/></svg>", "search": "<svg class=\"ic\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"11\" cy=\"11\" r=\"7\"/><path d=\"m20 20-3.5-3.5\"/></svg>", "filter": "<svg class=\"ic\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 7h16M7 12h10M10 17h4\"/></svg>", "people": "<svg class=\"ic\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"9\" cy=\"8\" r=\"3.5\"/><path d=\"M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5\"/><circle cx=\"17\" cy=\"9\" r=\"2.6\"/><path d=\"M16 14.6c2.6.1 4.6 1.8 5.4 4.9\"/></svg>", "dice": "<svg class=\"ic\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"4\" y=\"4\" width=\"16\" height=\"16\" rx=\"4\"/><path d=\"M8.5 8.5h.01M15.5 8.5h.01M12 12h.01M8.5 15.5h.01M15.5 15.5h.01\" stroke-width=\"2.6\"/></svg>", "play": "<svg class=\"ic\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M8 5.5v13l10.5-6.5z\"/></svg>", "spark": "<svg class=\"ic\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 4v4M12 16v4M4 12h4M16 12h4M6.5 6.5l2.5 2.5M15 15l2.5 2.5M17.5 6.5 15 9M9 15l-2.5 2.5\"/></svg>", "cal": "<svg class=\"ic\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"4\" y=\"5\" width=\"16\" height=\"15\" rx=\"2.5\"/><path d=\"M4 10h16M9 3v4M15 3v4\"/></svg>", "ticket": "<svg class=\"ic\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3 9a2 2 0 0 0 0 6v3h18v-3a2 2 0 0 1 0-6V6H3z\"/><path d=\"M14 6v12\" stroke-dasharray=\"2 2.5\"/></svg>", "pause": "<svg class=\"ic\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M9 6v12M15 6v12\"/></svg>"};
+  // ================= v3: two of you =================
+  // Everything you two share (every shared list with your partner) is read as one collection, so there is one place to look.
+  const friendBy = id => soc.friends.find(f => f.user_id === id);
+  function partner(){
+    if (!U()) return null;
+    const p = friendBy(prefs().partner); if (p) return p;
+    if (soc.friends.length < 2) return soc.friends[0] || null;
+    const n = f => shr.lists.filter(l => shMembers(l).includes(f.user_id)).length;
+    return soc.friends.slice().sort((a, b) => n(b) - n(a))[0];
+  }
+  const pName = () => { const p = partner(); return p ? (p.name || p.handle).split(" ")[0] : ""; };
+  const pairLists = () => { const p = partner(); return p ? shr.lists.filter(l => shMembers(l).includes(p.user_id)) : []; };
+  const oursList = () => pairLists().filter(l => l.data?.main).sort((a, b) => a.id < b.id ? -1 : 1)[0] || null;
+  function togAll(){
+    const m = new Map();
+    for (const l of pairLists()) for (const x of l.data?.items || []) {
+      const o = m.get(x.k);
+      if (!o) { m.set(x.k, { ...x, v: { ...x.v }, w: { ...x.w }, r: { ...x.r }, in: [l.id] }); continue; }
+      o.in.push(l.id); Object.assign(o.v, x.v); Object.assign(o.w, x.w); Object.assign(o.r, x.r); o.at = Math.max(o.at || 0, x.at || 0);
+      if (x.st && !o.st) Object.assign(o, { st: x.st, s: x.s, e: x.e, su: x.su, sat: x.sat }); if (!o.p && x.p) o.p = x.p; if (x.wb && !o.wb) o.wb = x.wb;
+    }
+    return [...m.values()];
+  }
+  const togSeen = x => Object.keys(x.w || {}).length > 0;
+  const togBoth = x => { const p = partner(); return !!p && x.v?.[meId()] === 1 && x.v?.[p.user_id] === 1; };
+  const togNo = x => Object.values(x.v || {}).includes(-1);
+  const togFind = k => togAll().find(x => x.k === k);
+  const togOpen = () => togAll().filter(x => !togSeen(x) && x.st !== "watching");
+  // change one title everywhere it is shared: shown at once, then saved
+  function togMutate(k, fn, msg){
+    const ids = pairLists().filter(l => (l.data?.items || []).some(x => x.k === k)).map(l => l.id);
+    const jobs = ids.map(id => shMutate(id, d => { const x = (d.items || []).find(y => y.k === k); if (!x) return null; fn(x); return d; }));
+    repaintTog(); if (msg) toast(msg); return Promise.all(jobs);
+  }
+  function repaintTog(){
+    if (view === "together") renderTogether(); else if (view === "shared") renderShared(); else if (view === "home") renderHome();
+    if (tsh) renderTogSheet(); paintTogDot();
+  }
+  function togNew(){ const at = togSince(), me = meId(); return togAll().filter(x => x.by !== me && (x.at || 0) > at && !togSeen(x)); }
+  const togSince = () => { let t = lsGet("front-row-togseen", 0); if (!t) { t = Date.now(); lsSet("front-row-togseen", t); } return t; };
+  function paintTogDot(){ const b = $(".nav [data-go='together']"); if (b) b.classList.toggle("hasnew", soc.incoming.length > 0 || (view !== "together" && togNew().length > 0)); }
+
+  // ---------- adding for the two of you ----------
+  let oursP = null;
+  async function ensureOurs(){
+    const have = oursList(); if (have) return have; if (oursP) return oursP;
+    const p = partner(); if (!p) return null;
+    oursP = createShared("Our watchlist", "velvet", [p.user_id], [], { main: true }).finally(() => { oursP = null; });
+    return oursP;
+  }
+  async function addShared(listId, r, quiet){
+    const k = shKey(r); let id = listId;
+    if (id === "us") {
+      const there = togFind(k);
+      if (there && !togSeen(there)) { if (there.v?.[meId()] !== 1) await togMutate(k, x => { x.v = { ...x.v, [meId()]: 1 }; }, `You both want ${r.title} 💞`); else if (!quiet) toast(`${r.title} is already on your shared list`); return true; }
+      id = (await ensureOurs())?.id; if (!id) return false;
+    }
+    await shMutate(id, d => { d.items = d.items || []; const o = d.items.find(y => y.k === k); if (o) { o.v = { ...o.v, [meId()]: 1 }; if (id === oursList()?.id) o.w = {}; } else d.items.unshift(shItem(r)); return d; });
+    if (!quiet) toast(`Added ${r.title} for you and ${pName()}`);
+    repaintTog(); return true;
+  }
+  async function dropShared(listId, r){
+    const k = shKey(r), ids = listId === "us" ? pairLists().map(l => l.id) : [listId];
+    await Promise.all(ids.filter(id => shr.lists.find(l => l.id === id)?.data?.items?.some(x => x.k === k)).map(id => shMutate(id, d => { d.items = (d.items || []).filter(y => y.k !== k); return d; })));
+    repaintTog();
+  }
+
+  // ---------- watched, rated, in progress ----------
+  let quietOff = false;
+  function libFrom(x, st, extra = {}){
+    const r = fromShelf(x), have = findSame(r); quietOff = true;
+    try {
+      if (!have) { const it = withStatus({ id: newId(), ...r, added: todayISO(), lists: [], listAdded: {}, ...extra }, st); upsert({ ...it, ...extra }, ""); enrichNew(it.id); return items().find(y => y.id === it.id); }
+      const it = { ...withStatus(have, have.status === "watched" && st === "watching" ? "watched" : st), ...extra }; upsert(it, ""); return items().find(y => y.id === have.id);
+    } finally { quietOff = false; }
+  }
+  function togWatched(k, both){
+    const x = togFind(k); if (!x) return; const me = meId(), p = partner(), d = todayISO();
+    const was = findSame(fromShelf(x)), before = was ? { ...was } : null;
+    const it = libFrom(x, "watched", { finished: was?.finished || d, dateSet: true });
+    togMutate(k, y => { y.w = { ...y.w, [me]: d }; if (both && p) y.w[p.user_id] = y.w[p.user_id] || d; y.wb = me; delete y.st; });
+    tsh = { k, rate: it?.id }; renderTogSheet();
+    togWatched.undo = () => { togMutate(k, y => { y.w = {}; delete y.wb; }); if (before) upsert(before, ""); else if (it) removeItem(it.id); };
+  }
+  function togStart(k){
+    const x = togFind(k); if (!x) return;
+    const it = libFrom(x, "watching"), me = meId();
+    togMutate(k, y => { y.st = "watching"; y.s = num(it?.season) || 1; y.e = num(it?.episode); y.su = me; y.sat = Date.now(); }, `You're watching ${x.t} together`);
+    tsh = null; $("#tsh-root").innerHTML = "";
+  }
+  // your library changed → pass episode progress and ratings on to the shared title
+  function pushTog(before, it){
+    if (!U() || !shr.lists.length || pushTog.off) return;
+    const x = togFind(shKey(it)); if (!x) return; const me = meId();
+    if (it.type === "tv" && x.st === "watching" && before && (num(before.season) !== num(it.season) || num(before.episode) !== num(it.episode)) && (num(x.s) !== num(it.season) || num(x.e) !== num(it.episode)))
+      togMutate(x.k, y => { y.s = num(it.season) || 1; y.e = num(it.episode); y.su = me; y.sat = Date.now(); });
+    if (x.w?.[me] && (Number(it.rating) || 0) !== (Number(x.r?.[me]) || 0)) togMutate(x.k, y => { y.r = { ...y.r, [me]: Number(it.rating) || 0 }; });
+  }
+  // your partner ticked something for both of you → bring your own library up to date
+  async function pullTog(){
+    const me = meId(), p = partner(); if (!me || !p) return;
+    const done = lsGet("front-row-togdone", {}), marked = []; pushTog.off = true;
+    try {
+      for (const x of togAll()) {
+        if (x.w?.[me] && x.wb && x.wb !== me) {
+          const tok = "w:" + x.k + ":" + x.w[me]; if (done[tok]) continue; done[tok] = 1;
+          const have = findSame(fromShelf(x)); if (have?.status === "watched") continue;
+          libFrom(x, "watched", { finished: have?.finished || x.w[me], dateSet: true }); marked.push(x.t);
+        } else if (x.st === "watching" && x.su && x.su !== me) {
+          const tok = "e:" + x.k + ":" + x.sat; if (done[tok]) continue; done[tok] = 1;
+          const have = findSame(fromShelf(x)); if (have?.status === "watched" || (have?.status === "watching" && num(have.season) === num(x.s) && num(have.episode) === num(x.e))) continue;
+          const it = libFrom(x, "watching", { season: num(x.s) || 1, episode: num(x.e), paused: false });
+          const eps = it?.type === "tv" ? (await tvEpisodes(it).catch(() => null))?.eps : null, cur = it && items().find(y => y.id === it.id);
+          if (cur) { const o = { ...cur }; if (eps?.length) { o.epsSeen = eps.filter(e => e.s < num(x.s) || (e.s === num(x.s) && e.n <= num(x.e))).map(e => e.k); o.watchedEps = o.epsSeen.length; } else { delete o.epsSeen; o.watchedEps = Math.max(epsWatched(o), num(x.e)); } upsert(o, ""); }
+        }
+      }
+    } finally { pushTog.off = false; }
+    lsSet("front-row-togdone", done);
+    if (marked.length) toast(marked.length === 1 ? `${pName()} marked ${marked[0]} as watched together. It's in your Seen.` : `${pName()} marked ${marked.length} titles as watched together. They're in your Seen.`);
+  }
+
+  // ---------- one title you share: a sheet with everything you can do ----------
+  let tsh = null;
+  function renderTogSheet(){
+    const root = $("#tsh-root"), x = tsh && togFind(tsh.k); if (!x) { tsh = null; root.innerHTML = ""; return; }
+    const me = meId(), p = partner(), P = ppl(), my = x.v?.[me], rt = tsh.rate && items().find(y => y.id === tsh.rate), mineIt = findSame(fromShelf(x));
+    const head = `<div class="tshh">${posterHTML(mineIt || fromShelf(x))}<div><h3>${esc(x.t)}</h3><span class="muted">${esc([x.y, x.ty === "t" ? "Series" : "Film", ...(x.g || []).slice(0, 2).map(gName)].filter(Boolean).join(" · "))}</span>
+      <span class="tshv">${[me, p?.user_id].filter(Boolean).map(u => { const v = x.v?.[u], r = x.r?.[u]; return `<span>${avatar(P[u] || { handle: "?" }, 24)} ${esc(nameOf(u))} ${togSeen(x) ? (r ? `<b class="gold">${starTxt(r)}</b>` : x.w?.[u] ? "watched it" : "hasn't seen it") : v === 1 ? "👍" : v === -1 ? "👎" : "no vote yet"}</span>`; }).join("")}</span></div></div>`;
+    const body = rt ? `<div class="tshrate"><b>How was it?</b><div class="crate big">${rateHTML(rt)}</div><p class="note">${esc(pName())} can add their own stars. It's in both your Seen lists.</p></div><div class="tshb"><button class="btn primary wide" type="button" data-tshclose>Done</button><button class="linkbtn" type="button" data-tshundo>Undo, we haven't watched it</button></div>`
+      : togSeen(x) ? `${mineIt && x.w?.[me] ? `<div class="tshrate"><b>Your rating</b><div class="crate big">${rateHTML(mineIt)}</div></div>` : ""}<div class="tshb">${x.w?.[me] ? "" : `<button class="btn primary wide" type="button" data-togw="${esc(x.k)}">✓ I've seen it too</button>`}<button class="btn wide" type="button" data-togdetail="${esc(x.k)}">Details and trailer</button><button class="btn wide ghost" type="button" data-togagain="${esc(x.k)}">Put it back on our list</button></div>`
+      : `<div class="tshvote" role="group" aria-label="Your vote"><button type="button" data-togv="1" data-k="${esc(x.k)}" aria-pressed="${my === 1}">👍 I want to</button><button type="button" data-togv="-1" data-k="${esc(x.k)}" aria-pressed="${my === -1}">👎 Not for me</button></div>
+        <div class="tshb"><button class="btn primary wide" type="button" data-togw="${esc(x.k)}" data-both="1">✓ We watched it</button>${x.st === "watching" ? "" : `<button class="btn wide" type="button" data-togstart="${esc(x.k)}">▶ Start watching together</button>`}<button class="btn wide" type="button" data-togdetail="${esc(x.k)}">Details and trailer</button>
+        <div class="tshl"><button class="linkbtn" type="button" data-togw="${esc(x.k)}">Only I watched it</button><button class="linkbtn" type="button" data-togdel="${esc(x.k)}">Remove from our list</button></div></div>`;
+    root.innerHTML = `<div class="bsheet" data-tshclose><div class="bs" role="dialog" aria-modal="true" aria-label="${esc(x.t)}"><button class="bsx" type="button" data-tshclose aria-label="Close">×</button>${head}${body}</div></div>`;
+  }
+
+  // ---------- the Together page ----------
+  let tv2 = { tab: "want", f: "", q: "", since: Date.now(), show: 60 }, togPick = null;
+  const togCard = x => {
+    const me = meId(), r = findSame(fromShelf(x)) || fromShelf(x), P = ppl(), p = partner(), both = togBoth(x), seen = togSeen(x), fresh = !seen && x.by !== me && (x.at || 0) > tv2.since;
+    const foot = seen ? [me, p?.user_id].filter(Boolean).map(u => x.r?.[u] ? `${avatar(P[u] || {}, 16)}<b class="gold">${Number(x.r[u])}★</b>` : "").join(" ") || `<span>${esc(fmtDate(Object.values(x.w)[0]))}</span>` : `<span>${esc([x.y, x.ty === "t" ? "Series" : ""].filter(Boolean).join(" · "))}</span>`;
+    return `<div class="tc${!seen && togNo(x) ? " veto" : ""}"><button class="tcb" type="button" data-tog="${esc(x.k)}">${posterHTML(r, { extra: `${both && !seen ? `<span class="tcm" title="You both want this">💞</span>` : ""}${fresh ? `<span class="tcn">New</span>` : ""}` })}<span class="t">${esc(x.t)}</span><span class="f">${foot}</span></button>${!seen && x.v?.[me] === undefined ? `<div class="tcv"><button type="button" data-togv="1" data-k="${esc(x.k)}" aria-label="I want to watch ${esc(x.t)}">👍</button><button type="button" data-togv="-1" data-k="${esc(x.k)}" aria-label="${esc(x.t)} is not for me">👎</button></div>` : ""}</div>`; };
+  const togSort = (a, b) => (togBoth(b) - togBoth(a)) || (togNo(a) - togNo(b)) || (b.at || 0) - (a.at || 0);
+  function watchingCard(x){
+    const r = findSame(fromShelf(x)) || fromShelf(x), tv = x.ty === "t", pr = tv && r.id ? tvProgress({ ...r, season: num(x.s) || 1, episode: num(x.e), status: "watching" }) : 0;
+    return `<div class="wcd">${posterHTML(r, { tag: "button", attrs: `type="button" data-tog="${esc(x.k)}" aria-label="Open ${esc(x.t)}"` })}<div><b>${esc(x.t)}</b><span class="muted">${tv ? (num(x.e) ? `Season ${num(x.s) || 1}, episode ${x.e} watched` : "Not started yet") : "Started, not finished"}</span>${pr ? `<span class="sbar"><span style="width:${pr}%"></span></span>` : ""}<span class="qa">${tv ? `<button class="btn small primary" type="button" data-togep="${esc(x.k)}">+1 episode</button>` : ""}<button class="btn small" type="button" data-togw="${esc(x.k)}" data-both="1">✓ Finished</button></span></div></div>`;
+  }
+  function togGate(){   // what to show before two people are connected
+    if (!U()) return `<div class="empty"><h3>Two seats, one watchlist</h3><span class="serif">Sign in, invite someone, and you'll share one list: add, vote, pick and keep track together.</span><button class="btn primary" type="button" id="soc-signin">Sign in or create an account</button></div>`;
+    if (shr.state === "setup") return sharedSectionHTML();
+    if (["idle", "loading"].includes(soc.state)) return `<p class="status"><span class="dots">Finding your seats</span></p>`;
+    if (["setup", "noprofile", "error"].includes(soc.state)) return `<div class="empty"><h3>One more step</h3><button class="btn primary" type="button" data-go="friends">Open Friends</button></div>`;
+    if (!partner()) return `<div class="empty"><h3>The seat next to you is free</h3><span class="serif">Send an invite link. Once they join, this page fills up with what you both want to watch.</span><div class="qa" style="justify-content:center"><button class="btn primary" type="button" data-socinvite>Invite someone</button><button class="btn" type="button" data-go="friends">Find a friend</button></div></div>`;
+    return "";
+  }
+  function renderTogether(){
+    const v = $("#view-together"), gate = togGate(); if (gate) { v.innerHTML = `<div class="ph"><h2>Together</h2></div>${gate}`; return; }
+    const me = meId(), p = partner(), P = ppl(), all = togAll(), watching = all.filter(x => x.st === "watching" && !togSeen(x)).sort((a, b) => (b.sat || 0) - (a.sat || 0)), open = togOpen(), seen = all.filter(togSeen).sort((a, b) => String(Object.values(b.w).sort().pop()).localeCompare(String(Object.values(a.w).sort().pop())));
+    const both = open.filter(togBoth), vote = open.filter(x => x.v?.[me] === undefined), lists2 = pairLists().filter(l => !l.data?.main);
+    const unrated = seen.find(x => x.w?.[me] && !x.r?.[me] && findSame(fromShelf(x)) && !findSame(fromShelf(x)).rating && !(lsGet("front-row-norate", [])).includes(x.k));
+    const fs = [["", "Everything", open.length], ["both", "💞 You both want", both.length], ["vote", "Needs your vote", vote.length], ["m", "Films", open.filter(x => x.ty !== "t").length], ["t", "Series", open.filter(x => x.ty === "t").length]].filter(([k, , n]) => !k || n);
+    if (tv2.f && !fs.some(f => f[0] === tv2.f)) tv2.f = "";
+    const shown = (tv2.f === "both" ? both : tv2.f === "vote" ? vote : tv2.f ? open.filter(x => (x.ty === "t") === (tv2.f === "t")) : open).slice().sort(togSort);
+    const pick = togPick && open.find(x => x.k === togPick);
+    const more = l => l.length > tv2.show ? `<div class="qa" style="justify-content:center"><button class="btn" type="button" data-togmore>Show more (${l.length - tv2.show})</button></div>` : "";
+    v.innerHTML = `<div class="duo"><span class="duoav">${avatar(P[me] || {}, 46)}${avatar(p, 46)}</span><div><h2>You & ${esc(pName())}</h2><span class="muted">${open.length} to watch · ${seen.length} watched</span></div>${soc.friends.length > 1 ? `<select class="sel" id="tog-who" aria-label="Together with">${soc.friends.map(f => `<option value="${esc(f.user_id)}" ${f.user_id === p.user_id ? "selected" : ""}>${esc(f.name || f.handle)}</option>`).join("")}</select>` : ""}<button class="icb" type="button" data-go="friends" aria-label="Friends and requests">${ICON.people}${soc.incoming.length ? `<i class="nd"></i>` : ""}</button></div>
+      <div class="duob"><button class="btn primary" type="button" data-addopen="us">${ICON.plus} Add something</button><button class="btn gold" type="button" data-togpickone ${open.length ? "" : "disabled"}>${ICON.dice} Pick for tonight</button></div>
+      ${pick ? `<div class="tpk">${posterHTML(findSame(fromShelf(pick)) || fromShelf(pick), { tag: "button", attrs: `type="button" data-tog="${esc(pick.k)}"` })}<div><span class="mono">Tonight's feature</span><h3>${esc(pick.t)}</h3><span>${esc([pick.y, pick.ty === "t" ? "Series" : "Film", ...(pick.g || []).slice(0, 2).map(gName)].filter(Boolean).join(" · "))}${togBoth(pick) ? " · 💞 you both want it" : ""}</span><div class="qa"><button class="btn small primary" type="button" data-togstart="${esc(pick.k)}">▶ Watch this</button><button class="btn small" type="button" data-togpickone>Another</button></div></div></div>` : ""}
+      ${watching.length ? `<section><h3 class="sh">Watching together</h3><div class="wcds">${watching.map(watchingCard).join("")}</div></section>` : ""}
+      ${unrated ? (() => { const it = findSame(fromShelf(unrated)); return `<div class="askr">${posterHTML(it)}<div><span>How was <b>${esc(unrated.t)}</b>?</span><div class="crate big">${rateHTML(it)}</div></div><button class="linkbtn" type="button" data-norate="${esc(unrated.k)}">Skip</button></div>`; })() : ""}
+      <div class="sub" role="tablist">${[["want", "To watch", open.length], ["seen", "Watched", seen.length], ["lists", "Lists", lists2.length]].map(([k, t, n]) => `<button type="button" role="tab" data-togtab="${k}" aria-selected="${tv2.tab === k}">${t}<small>${n}</small></button>`).join("")}</div>
+      ${tv2.tab === "want" ? `${fs.length > 2 ? `<div class="fstrip">${fs.map(([k, t, n]) => `<button type="button" data-togf="${k}" aria-pressed="${tv2.f === k}">${t}<small>${n}</small></button>`).join("")}</div>` : ""}${shown.length ? `<div class="tgrid">${shown.slice(0, tv2.show).map(togCard).join("")}</div>${more(shown)}` : `<div class="empty"><h3>Nothing here yet</h3><span class="serif">Add a film and it shows up on both your phones.</span><button class="btn primary" type="button" data-addopen="us">${ICON.plus} Add something</button></div>`}`
+        : tv2.tab === "seen" ? (seen.length ? `<div class="tgrid">${seen.slice(0, tv2.show).map(togCard).join("")}</div>${more(seen)}` : `<div class="empty"><h3>No films watched together yet</h3><span class="serif">When you finish one, open it and press “We watched it”. It goes into both your Seen lists.</span></div>`)
+        : `<div class="lgrid">${lists2.map(shCard).join("")}</div><div class="qa" style="justify-content:center"><button class="btn" type="button" data-newshared="${esc(p.user_id)}">${ICON.plus} New list for you two</button></div>`}`;
+  }
+
+  // ================= v3: one "Add" sheet for everything =================
+  let ads = null, adsT = null, adsCtl = null;
+  const adsDests = () => [...(partner() ? [["us", `💞 You & ${pName()}`]] : []), ["want", partner() ? "Just me" : "My watchlist"], ["watched", "✓ Already seen"], ["watching", "▶ Watching now"],
+    ...shr.lists.filter(l => !l.data?.main).map(l => ["s:" + l.id, l.data?.name || "Shared list", l.data?.style]), ...lists().map(l => ["l:" + l.id, l.name, styleOf(l)])];
+  function openAdd(dest, q){
+    closePop(); if ($("#modal-root").innerHTML) closeModal();
+    const ds = adsDests().map(d => d[0]), last = lsGet("front-row-adddest", "");
+    ads = { dest: ds.includes(dest) ? dest : ds.includes(last) ? last : ds[0], q: q || "", res: [], busy: false, done: new Map(), person: "" };
+    document.body.style.overflow = "hidden"; loadPool();
+    $("#add-root").innerHTML = `<div class="bsheet" data-addclose><div class="bs tall" role="dialog" aria-modal="true" aria-label="Add a film or show"><div class="adh"><form id="ads-form" class="adq">${ICON.search}<input id="ads-q" type="search" value="${esc(ads.q)}" placeholder="Film, show or person" autocomplete="off" spellcheck="false" enterkeyhint="search" aria-label="Find a film or show"></form><button class="linkbtn" type="button" data-addclose>Done</button></div><div class="fstrip addto" id="ads-dest"></div><div id="ads-body"></div></div></div>`;
+    paintAdd(); if (ads.q) adsSearch(); setTimeout(() => $("#ads-q")?.focus(), 60);
+  }
+  function closeAdd(){ ads = null; adsCtl?.abort(); $("#add-root").innerHTML = ""; if (!$("#modal-root").innerHTML) document.body.style.overflow = ""; render(); }
+  function adsOn(r){
+    const d = ads.dest, k = shKey(r), have = findSame(r);
+    if (d === "us") { const x = togFind(k); return !!x && !togSeen(x) && x.v?.[meId()] === 1; }
+    if (d.startsWith("s:")) return !!shr.lists.find(l => l.id === d.slice(2))?.data?.items?.some(x => x.k === k);
+    if (d.startsWith("l:")) return !!have && (have.lists || []).includes(d.slice(2));
+    return have?.status === d;
+  }
+  function adsRow(r, i){
+    const on = adsOn(r), have = findSame(r), x = partner() ? togFind(shKey(r)) : null, p = partner();
+    const tag = x && !togSeen(x) && x.v?.[p?.user_id] === 1 ? `<em class="pk">${esc(pName())} wants this</em>` : have && ads.dest !== have.status ? `<em>${esc(STATUS[have.status])}</em>` : "";
+    return `<div class="adr"><button class="adp" type="button" data-adsopen="${i}" aria-label="More about ${esc(r.title)}">${posterHTML(r, { eager: i < 8 })}</button><button class="adt" type="button" data-adsopen="${i}"><b>${esc(r.title)}</b><span>${esc([r.year, r.type === "tv" ? "Series" : "Film", r.creator?.split(", ")[0]].filter(Boolean).join(" · "))}</span>${tag || r.imdb ? `<span class="adm">${r.imdb ? `<i>★ ${Number(r.imdb).toFixed(1)}</i>` : ""}${tag}</span>` : ""}</button><button class="adb${on ? " on" : ""}" type="button" data-adsadd="${i}" aria-pressed="${on}" aria-label="${on ? "Remove" : "Add"} ${esc(r.title)}">${on ? ICON.check : ICON.plus}</button></div>`;
+  }
+  function adsIdeas(){
+    const out = [], seen = new Set(), put = (l, n) => { for (const r of l) { if (n <= 0) break; const k = shKey(r); if (seen.has(k) || adsOn(r)) continue; seen.add(k); out.push(r); n--; } };
+    const p = partner();
+    if (ads.dest === "us") { put(items().filter(x => x.status === "want").sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0)), 12); if (p) put((soc.shelves[p.user_id]?.items || []).filter(x => x.st === "want").map(fromShelf), 12); }
+    if (ads.dest.startsWith("l:") || ads.dest.startsWith("s:")) put(items().filter(x => x.status === "want"), 24);
+    put((recState.list || []).filter(r => !findSame(r)), 12); put((disc.trend || []).filter(r => !findSame(r)), 12);
+    if (out.length < 8) put((poolList("m-popular") || []).filter(r => !findSame(r)), 16);
+    return out;
+  }
+  function paintAdd(){
+    if (!ads) return; const box = $("#ads-dest"), sl = box.scrollLeft, b = $("#ads-body"), st = b.parentElement.scrollTop;
+    box.innerHTML = adsDests().map(([k, t, s]) => `<button type="button" data-adsdest="${esc(k)}" aria-pressed="${ads.dest === k}">${s ? `<i class="sw lban ls ls-${esc(s)}"></i>` : ""}${esc(t)}</button>`).join(""); box.scrollLeft = sl;
+    if (!ads.q.trim()) ads.res = ads.ideas || (ads.ideas = adsIdeas());
+    const l = ads.res;
+    b.innerHTML = `${!ads.q.trim() ? `<span class="adl">${ads.dest === "us" ? "From your watchlists, one tap to share" : "Ideas for you"}</span>` : ""}${l.map(adsRow).join("")}${ads.busy ? `<p class="status"><span class="dots">${l.length ? "Looking for more" : "Searching"}</span></p>` : ads.q.trim() && !l.length ? `<p class="status">Nothing found for “${esc(ads.q)}”.</p>` : ""}${ads.q.trim() && !ads.busy ? `<p class="adx">Not there? Paste its IMDb link, <button class="linkbtn" type="button" data-adsfull>search wider</button> or <button class="linkbtn" type="button" data-adshand>add it by hand</button>.</p>` : ""}`;
+    b.parentElement.scrollTop = st;
+  }
+  async function adsSearch(){
+    if (!ads) return; const q = ads.q.trim(); adsCtl?.abort(); if (!q) { ads.busy = false; ads.ideas = null; return paintAdd(); }
+    adsCtl = new AbortController(); const sig = adsCtl.signal;
+    const tt = (q.match(/tt\d{6,}/) || [])[0]; if (tt && !POOL) await loadPool(); if (sig.aborted || !ads) return;
+    const mix = POOL && tt ? Object.values(POOL).filter(x => x.i === tt).map(fromPool) : POOL ? [...poolSearch(q, "movie").slice(0, 10), ...poolSearch(q, "tv").slice(0, 6)] : [], nq = norm(q);
+    mix.sort((a, b) => (norm(b.title).startsWith(nq) - norm(a.title).startsWith(nq)) || (b.pop || 0) - (a.pop || 0));
+    ads.res = mix; ads.busy = true; paintAdd(); if (q.length < 3) { ads.busy = false; return paintAdd(); }
+    await new Promise(r => setTimeout(r, 350)); if (sig.aborted || !ads) return;
+    try {
+      const out = await searchAll(q, sig); if (sig.aborted || !ads) return;
+      const seen = new Set(ads.res.map(shKey)), add = l => l.forEach(x => { const k = shKey(x); if (!seen.has(k) && !ads.res.some(y => sameRes(x, y))) { seen.add(k); ads.res.push(x); } });
+      add(out.items || []); ads.res.sort((a, b) => (norm(b.title) === nq) - (norm(a.title) === nq));
+      if (out.person) { paintAdd(); const w = await worksOf(out.person.id, sig).catch(() => []); if (sig.aborted || !ads) return; add(w.slice(0, 40)); }
+    } catch {} 
+    if (sig.aborted || !ads) return; ads.busy = false; paintAdd();
+  }
+  async function adsToggle(i){
+    const r = ads.res[i]; if (!r) return; const d = ads.dest, on = adsOn(r), have = findSame(r); lsSet("front-row-adddest", d);
+    const clean = { ...r }; ["because", "pop", "role", "why", "score"].forEach(k => delete clean[k]);
+    if (d === "us" || d.startsWith("s:")) {
+      const id = d === "us" ? "us" : d.slice(2), b = $(`[data-adsadd="${i}"]`); if (b) { b.classList.toggle("on", !on); b.innerHTML = on ? ICON.plus : ICON.check; }
+      if (on) await dropShared(id, clean); else await addShared(id, clean, d !== "us"); if (ads) paintAdd(); return;
+    }
+    if (d.startsWith("l:")) { const lid = d.slice(2), it = have || (addFrom(clean, "want", {}, true), findSame(r)); if (it) upsert(setMember(it, lid, !on), on ? "" : `Added to ${listById(lid)?.name}`); }
+    else if (on) { const nw = ads.done.get(shKey(r)); if (nw === "new") removeItem(have.id, `Removed ${r.title}`); else openCard(have); }
+    else if (d === "watching" && r.type === "tv") { closeAdd(); return openStop(have || clean); }
+    else if (have) upsert(withStatus(have, d), `${r.title}: ${STATUS[d].toLowerCase()}`, true);
+    else { addFrom(clean, d, {}, true); ads.done.set(shKey(r), "new"); }
+    if (ads) paintAdd();
+  }
+
+  // ================= v3: Home is a little cinema =================
+  let stageI = 0;
+  function stagePicks(){
+    const out = [], me = meId();
+    if (partner()) { togAll().filter(x => x.st === "watching" && !togSeen(x)).forEach(x => out.push({ x, r: findSame(fromShelf(x)) || fromShelf(x), why: x.ty === "t" ? `You two are on season ${num(x.s) || 1}, episode ${num(x.e) + 1}` : "You two started this", kind: "tw" }));
+      togOpen().filter(togBoth).sort((a, b) => (b.at || 0) - (a.at || 0)).slice(0, 8).forEach(x => out.push({ x, r: findSame(fromShelf(x)) || fromShelf(x), why: "You both want to see this", kind: "t" })); }
+    const L = items(); const mine = L.filter(x => x.status === "watching" && !x.paused).sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0)).slice(0, 3).map(r => ({ r, why: r.type === "tv" ? `Next up: season ${num(r.season) || 1}, episode ${num(r.episode) + 1}` : "You started this", kind: "w" }));
+    const want = L.filter(x => x.status === "want" && !(x.release > todayISO())).sort((a, b) => (b.priority ? 1 : 0) - (a.priority ? 1 : 0) || (b.imdb || 0) - (a.imdb || 0)).slice(0, 6).map(r => ({ r, why: r.priority ? "On your must-see list" : "Waiting on your watchlist", kind: "m" }));
+    const keys = new Set(out.map(o => shKey(o.r))); [...mine, ...want].forEach(o => { const k = shKey(o.r); if (!keys.has(k)) { keys.add(k); out.push(o); } });
+    return out;
+  }
+  const SEATS = (() => { let s = ""; for (let i = 0; i < 22; i++) { const x = i * 74 - 14; s += `<path d="M${x + 4} 70V30a14 14 0 0 1 14-14h34a14 14 0 0 1 14 14v40z" fill="url(#st)"/><path d="M${x + 12} 70V34a10 10 0 0 1 10-10h26a10 10 0 0 1 10 10" fill="none" stroke="rgba(255,255,255,.07)" stroke-width="2"/><rect x="${x - 2}" y="46" width="10" height="26" rx="5" fill="#2a0a10"/>`; } return `<svg viewBox="0 0 1600 70" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><defs><linearGradient id="st" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#8e1d2c"/><stop offset="1" stop-color="#3d0b13"/></linearGradient></defs>${s}</svg>`; })();
+  function stageHTML(){
+    const ps = stagePicks(), o = ps.length ? ps[stageI % ps.length] : null, P = ppl(), me = meId(), p = partner();
+    const scr = o ? `<div class="scr"><div class="scrbg">${o.r.poster ? `<img src="${esc(o.r.poster)}" alt="">` : ""}</div>${posterHTML(o.r, { tag: "button", attrs: `type="button" ${o.x ? `data-tog="${esc(o.x.k)}"` : `data-open="${esc(o.r.id)}"`} aria-label="Open ${esc(o.r.title)}"`, eager: true })}<div class="scrt"><span class="scrk">Tonight</span><h2>${esc(o.r.title)}</h2><p>${esc(o.why)}</p><div class="qa">${o.kind === "tw" && o.x.ty === "t" ? `<button class="btn small primary" type="button" data-togep="${esc(o.x.k)}">+1 episode</button>` : o.kind === "t" ? `<button class="btn small primary" type="button" data-togstart="${esc(o.x.k)}">▶ Watch this</button>` : o.kind === "w" && o.r.type === "tv" ? `<button class="btn small primary" type="button" data-ep="${esc(o.r.id)}">+1 episode</button>` : o.kind === "m" ? `<button class="btn small primary" type="button" data-startwatch="${esc(o.r.id)}">▶ Watch this</button>` : ""}${ps.length > 1 ? `<button class="btn small scrn" type="button" data-stagenext>${ICON.dice} Another</button>` : ""}</div></div></div>`
+      : `<div class="scr none"><div class="scrt"><span class="scrk">Coming soon</span><h2>Your first film</h2><p>Add something you want to watch and it appears up here.</p><button class="btn small primary" type="button" data-addopen="">${ICON.plus} Add a film or show</button></div></div>`;
+    return `<section class="stage" aria-label="Tonight"><div class="sbulbs" aria-hidden="true"></div><div class="drape l" aria-hidden="true"></div><div class="drape r" aria-hidden="true"></div><div class="beam" aria-hidden="true"></div>${scr}
+      <div class="seats">${SEATS}<div class="ppl">${U() && soc.me ? avatar(P[me] || soc.me, 38) : ""}${p ? avatar(p, 38) : U() && soc.state === "ready" ? `<button class="seatfree" type="button" data-socinvite aria-label="Invite someone to the seat next to you">+</button>` : ""}</div></div></section>`;
+  }
+  renderHome = function(){
+    const v = $("#view-home"), L = items(), { watching, paused } = tvGroups(), up = newEps.up || [], p = partner();
+    if (!cin.list && !cin.busy && navigator.onLine) setTimeout(loadCinema, 1500);
+    const pick = t => L.filter(x => x.status === "want" && (x.type || "movie") === t).sort((a, b) => (b.priority ? 1 : 0) - (a.priority ? 1 : 0) || (b.added || "").localeCompare(a.added || ""));
+    const mv = pick("movie"), tv = pick("tv"), ready = L.filter(x => (x.status === "want" || x.status === "watching") && onMine(x)).slice(0, 18);
+    const pills = [["next", ICON.play, "Continue", watching.length], ["new", ICON.spark, "New episodes", newEps.list.length, 1], ["up", ICON.cal, "Coming up", up.length + myFilmsUp().length], ["cinema", ICON.ticket, "In cinemas", cin.list?.length || 0], ["break", ICON.pause, "On a break", paused.length]].filter(x => x[3]);
+    const tog = p ? togOpen().sort((a, b) => ((b.at || 0) > (a.at || 0) ? 1 : -1)).slice(0, 14) : [], fresh = p ? togNew().length : 0;
+    const sec = (t, n, btn, body) => `<section class="hs"><div class="hsh"><h3>${t}${n ? `<small>${n}</small>` : ""}</h3>${btn}</div>${body}</section>`;
+    const m = new Date().getMonth(), wy = m === 0 ? new Date().getFullYear() - 1 : new Date().getFullYear(), recs = L.some(x => x.status === "watched" || x.status === "watching") ? recShown().slice(0, 14) : [];
+    v.innerHTML = `${stageHTML()}
+      ${pills.length ? `<div class="pills">${pills.map(([k, ic, t, n, hot]) => `<button type="button" data-tvg="${k}" class="${hot ? "hot" : ""}">${ic}<span>${t}</span><b>${n}</b></button>`).join("")}</div>` : ""}
+      ${tog.length ? sec(`You & ${esc(pName())}`, "", `<button class="linkbtn" type="button" data-go="together">${fresh ? `${fresh} new` : "See all"}</button>`, `<div class="row">${tog.map(togCard).join("")}</div>`) : ""}
+      ${(m >= 11 || m === 0) && wrapYears().includes(wy) ? `<button class="wrapslim" type="button" data-wrap="${wy}"><b>Your ${wy} wrap-up</b><span>Watch it</span></button>` : ""}
+      ${ready.length ? sec("Ready to stream", ready.length, "", homeRow(ready)) : ""}
+      ${mv.length ? sec("Films to watch", mv.length, `<button class="linkbtn" type="button" data-seeall="movie">See all</button>`, homeRow(mv.slice(0, 16))) : ""}
+      ${tv.length ? sec("Series to start", tv.length, `<button class="linkbtn" type="button" data-seeall="tv">See all</button>`, homeRow(tv.slice(0, 16))) : ""}
+      ${recs.length ? sec("You might love", "", `<button class="linkbtn" type="button" data-dt="you">More</button>`, `<div class="row">${recs.map(r => rcHTML(r, recShown().indexOf(r), "x")).join("")}</div>`) : ""}
+      ${!L.length ? `<div class="empty"><h3>Bring your history in</h3><span class="serif">Already keep track somewhere, or want to tick off what you've seen?</span><div class="qa" style="justify-content:center"><button class="btn" type="button" data-import>Import from IMDb or Letterboxd</button><button class="btn" type="button" data-go="blitz">Mark films I've seen</button></div></div>` : ""}`;
+  };
+
+  // ================= v3: Library, one bar instead of five rows =================
+  let fopen = { library: false, seen: false };
+  const libTabs = cur => `<div class="sub" role="tablist">${[["library", "Watchlist", items().filter(x => x.status === "want").length], ["seen", "Seen", items().filter(x => x.status === "watched").length], ["lists", "Lists", lists().length + shr.lists.length], ["stats", "Stats", ""]].map(([k, t, n]) => `<button type="button" role="tab" data-go="${k}" aria-selected="${cur === k}">${t}${n !== "" ? `<small>${n}</small>` : ""}</button>`).join("")}</div>`;
+  const typeBar = (attr, cur, k, n) => `<div class="tbar"><div class="sg3" role="group" aria-label="Type">${[["all", "All"], ["movie", "Films"], ["tv", "Series"]].map(([v, t]) => `<button type="button" ${attr}="${v}" aria-pressed="${cur === v}">${t}</button>`).join("")}</div><button class="fbtn${n ? " on" : ""}" type="button" data-fopen="${k}" aria-expanded="${fopen[k]}">${ICON.filter}<span>${n ? `Filters · ${n}` : "Search & filter"}</span></button></div>`;
+  const sel = (id, label, opts, cur) => `<label class="fl"><span>${label}</span><select class="sel" id="${id}">${opts.map(([k, t]) => `<option value="${esc(k)}" ${cur === k ? "selected" : ""}>${esc(t)}</option>`).join("")}</select></label>`;
+  const MINS = [["", "Any"], ["6", "6+"], ["7", "7+"], ["7.5", "7.5+"], ["8", "8+"], ["9", "9+"]];
+  const genreOpts = l => { const c = {}; l.forEach(x => new Set((x.genres || []).map(gKey)).forEach(k => { if (k) c[k] = (c[k] || 0) + 1; })); return [["", "Any genre"], ...Object.entries(c).sort((a, b) => b[1] - a[1]).map(([k, n]) => [k, `${gName(k)} (${n})`])]; };
+  const libCount = () => [statusF !== "want", listF, libMin, libG, libSvc, libQ].filter(Boolean).length;
+  const snCount = () => [sn.genre, sn.rf, sn.min, sn.q].filter(Boolean).length;
+  renderLibrary = function(){
+    const v = $("#view-library"); if (listF && !lists().some(l => l.id === listF)) listF = "";
+    const list = libFiltered(), missing = items().filter(x => !x.poster && !x.lookedUp).length, n = libCount(), base = items().filter(x => statusF === "all" || x.status === statusF);
+    v.innerHTML = `${libTabs("library")}${typeBar("data-tf", typeF, "library", n)}
+      ${fopen.library ? `<div class="fpanel"><input class="filterq" id="libq" type="search" placeholder="Title, person or genre" value="${esc(libQ)}" aria-label="Search your library"><div class="fgrid2">${sel("lib-st", "Show", [["want", "Want to watch"], ["watching", "Watching"], ["watched", "Watched"], ["dropped", "Dropped"], ["all", "Everything"]], statusF)}${sel("sort", "Sort by", ["added", "priority", "year", "yearOld", "imdb", "votes", "short", "long", "title", "genre", "director", "rating", "finished"].map(k => [k, SORT_LABELS[k]]), sortBy)}${sel("lib-g", "Genre", genreOpts(base), libG)}${sel("libmin", "IMDb rating", MINS, String(libMin))}${lists().length ? sel("listsel", "List", [["", "All lists"], ...lists().map(l => [l.id, l.name])], listF) : ""}</div><div class="qa">${prefs().services.length ? `<button class="chip" type="button" data-lsvc aria-pressed="${libSvc}">On my services</button>` : ""}${n ? `<button class="linkbtn" type="button" data-fclear="library">Clear filters</button>` : ""}</div></div>` : ""}
+      ${missing > 3 ? `<div class="fillbar"><span>${missing} titles have no poster yet.</span><button class="btn small gold" type="button" id="fill-btn" ${filling ? "disabled" : ""}>${filling ? `<span class="dots">Finding posters</span>` : "Find them"}</button></div>` : ""}
+      ${n ? `<p class="fsum">${list.length} title${list.length === 1 ? "" : "s"}${libG ? ` · ${esc(gName(libG))}` : ""}${statusF !== "want" ? ` · ${statusF === "all" ? "everything" : STATUS[statusF].toLowerCase()}` : ""} <button class="linkbtn" type="button" data-fclear="library">Clear</button></p>` : ""}
+      ${list.length ? groupedGrid(list, sortBy, it => cardW(it, { quick: statusF !== "dropped" })) : n ? `<div class="empty"><h3>No matches</h3><button class="btn" type="button" data-fclear="library">Clear filters</button></div>` : `<div class="empty"><h3>Nothing waiting</h3><span class="serif">Add a film or show you've been meaning to watch.</span><button class="btn primary" type="button" data-addopen="want">${ICON.plus} Add something</button></div>`}`;
+  };
+  renderSeen = function(){
+    const v = $("#view-seen"), all = items().filter(x => x.status === "watched"), L = seenFiltered(), n = snCount(), nU = all.filter(x => !x.rating).length, und = all.filter(x => !x.finished && x.year).length, card = it => cardW(it, { rate: true });
+    let grid = "";
+    if (L.length && sn.sort === "finished") { const g = {}; L.forEach(x => { const y = (x.finished || "").slice(0, 4) || "No date"; (g[y] = g[y] || []).push(x); }); grid = Object.keys(g).sort((a, b) => a === "No date" ? 1 : b === "No date" ? -1 : b.localeCompare(a)).map(y => `<div class="yhead"><h3>${esc(y)}</h3><span class="mono">${g[y].length}</span></div><div class="grid">${g[y].map(card).join("")}</div>`).join(""); }
+    else if (L.length) grid = groupedGrid(L, sn.sort, card);
+    v.innerHTML = `${libTabs("seen")}${typeBar("data-snt", sn.type, "seen", n)}
+      ${fopen.seen ? `<div class="fpanel"><input class="filterq" id="sn-q" type="search" placeholder="Title or person" value="${esc(sn.q)}" aria-label="Search what you've seen"><div class="fgrid2">${sel("sn-sort", "Sort by", ["finished", "year", "yearOld", "rating", "imdb", "votes", "title", "genre", "director", "long", "added"].map(k => [k, SORT_LABELS[k]]), sn.sort)}${sel("sn-genre", "Genre", genreOpts(all), sn.genre)}${sel("sn-rf", "My rating", [["", "Any"], ["fav", "Favourites ♥"], ["5", "5 stars"], ["4", "4 stars and up"], ["3", "3 stars and up"], ["unrated", "Not rated yet"]], sn.rf)}${sel("sn-min", "IMDb rating", MINS, String(sn.min))}</div>
+        <div class="qa">${n ? `<button class="linkbtn" type="button" data-fclear="seen">Clear filters</button>` : ""}<button class="btn small" type="button" data-go="blitz">Mark lots as seen</button><button class="btn small" type="button" data-import>Import</button>${und ? `<button class="btn small" type="button" data-relall>Date ${und} by release day</button>` : ""}</div></div>` : ""}
+      ${nU && !n ? `<button class="nudge" type="button" data-snrate><span class="gold">☆</span> ${nU} title${nU > 1 ? "s" : ""} still to rate <b>Rate them</b></button>` : ""}
+      ${n ? `<p class="fsum">${L.length} of ${all.length}${sn.genre ? ` · ${esc(gName(sn.genre))}` : ""}${sn.rf === "unrated" ? " · not rated yet" : ""} <button class="linkbtn" type="button" data-fclear="seen">Clear</button></p>` : ""}
+      ${grid || (all.length ? `<div class="empty"><h3>No matches</h3><button class="btn" type="button" data-fclear="seen">Clear filters</button></div>` : `<div class="empty"><h3>Nothing seen yet</h3><span class="serif">Add what you've already watched and rate it. Recommendations follow.</span><button class="btn primary" type="button" data-addopen="watched">${ICON.plus} Add something you've seen</button></div>`)}`;
+  };
+  renderLists = function(){
+    const v = $("#view-lists"); if (U() && shr.state === "idle") loadShared();
+    const sl = shr.lists.slice().sort((a, b) => (b.data?.main ? 1 : 0) - (a.data?.main ? 1 : 0));
+    v.innerHTML = `${libTabs("lists")}<div class="duob"><button class="btn primary" type="button" data-newlist>${ICON.plus} New list</button>${soc.friends.length ? `<button class="btn" type="button" data-newshared>${ICON.people} New shared list</button>` : ""}</div>
+      ${shr.state === "setup" ? sharedSectionHTML() : ""}
+      ${sl.length ? `<h3 class="sh">Shared</h3><div class="lgrid">${sl.map(shCard).join("")}</div>` : ""}
+      ${lists().length ? `<h3 class="sh">${sl.length ? "Just mine" : "My lists"}</h3><div class="lgrid">${lists().map(listCard).join("")}</div>` : !sl.length ? `<div class="empty"><h3>No lists yet</h3><span class="serif">Date night, comfort rewatches, spooky season… each list gets its own look.</span></div>` : ""}`;
+  };
+  renderShared = function(){
+    const v = $("#view-shared"), l = shr.lists.find(x => x.id === shv.id);
+    if (!l) { v.innerHTML = `<button class="back" type="button" data-go="lists">← Lists</button><p class="status">${shr.state === "ready" ? "That list isn't shared with you any more." : `<span class="dots">Loading</span>`}</p>`; if (shr.state !== "ready") loadShared(); return; }
+    const d = l.data || {}, its = d.items || [], mem = shMembers(l), P = ppl(), open = its.filter(x => !togSeen(x)), seen = its.filter(togSeen), shown = (shv.tab === "seen" ? seen : open).slice().sort(togSort), pk = shv.pick && its.find(x => x.k === shv.pick);
+    v.innerHTML = `<button class="back" type="button" data-go="${lsGet("front-row-sback", "together")}">← Back</button>
+      <section class="lhero lban ls ls-${esc(d.style || "velvet")}"><div class="lhin"><div class="lhtext"><h2 class="lname">${esc(d.name || "Shared list")}</h2><div class="shppl big">${mem.map(u => `<span>${avatar(P[u] || { handle: "?" }, 28)}<b>${esc(nameOf(u))}</b></span>`).join("")}</div>
+        <div class="lacts"><button class="lb1" type="button" data-addopen="s:${esc(l.id)}">+ Add</button>${open.length ? `<button class="lb2" type="button" data-shpick>Pick for tonight</button>` : ""}${l.owner === meId() ? `<button class="lb2" type="button" data-shedit>Edit</button>` : ""}</div></div><div class="fan big">${fanHTML(its.map(fromShelf))}</div></div></section>
+      ${pk ? `<div class="tpk">${posterHTML(fromShelf(pk), { tag: "button", attrs: `type="button" data-tog="${esc(pk.k)}"` })}<div><span class="mono">Tonight's feature</span><h3>${esc(pk.t)}</h3><div class="qa"><button class="btn small primary" type="button" data-togstart="${esc(pk.k)}">▶ Watch this</button><button class="btn small" type="button" data-shpick>Another</button></div></div></div>` : ""}
+      <div class="sub" role="tablist">${[["all", "To watch", open.length], ["seen", "Watched", seen.length]].map(([k, t, n]) => `<button type="button" role="tab" data-shtab="${k}" aria-selected="${(shv.tab === "seen" ? "seen" : "all") === k}">${t}<small>${n}</small></button>`).join("")}</div>
+      ${shown.length ? `<div class="tgrid">${shown.map(togCard).join("")}</div>` : `<div class="empty"><h3>${shv.tab === "seen" ? "Nothing watched yet" : "An empty list"}</h3>${shv.tab === "seen" ? "" : `<button class="btn primary" type="button" data-addopen="s:${esc(l.id)}">${ICON.plus} Add something</button>`}</div>`}`;
+  };
+
+  // ================= v3: Discover, one thing at a time =================
+  let dt = lsGet("front-row-dt", "you"), dopt = false;
+  renderDiscover = function(){
+    const v = $("#view-discover"), mine = mineUpcoming(), tabs = [["you", "For you"], ["lists", "Lists"], ["trend", "Trending"], ["cinema", "In cinemas"], ["soon", "Coming soon"]];
+    const grid = (l, src, f) => `<div class="rgrid">${l.map((r, i) => !disc.jog && findSame(r) ? "" : f ? f(r, i) : rcHTML(r, i, src)).join("")}</div>`, due = (r, i) => rcHTML(r, i, "u").replace('<span class="t">', `<span class="due">${esc(untilTxt(r.release))}</span><span class="t">`);
+    let b = "";
+    if (dt === "you") { const l = recShown(); b = !items().some(x => x.status === "watched" || x.status === "watching") ? `<div class="empty"><h3>Tell me what you've seen</h3><span class="serif">Mark a few films and rate them, and picks for you show up here.</span><button class="btn primary" type="button" data-go="blitz">Mark films I've seen</button></div>` : `<div class="drow"><span class="muted">${recState.busy ? `<span class="dots">${esc(recState.prog || "Thinking")}</span>` : "Picked from your ratings"}</span><button class="btn small" type="button" data-recs ${recState.busy ? "disabled" : ""}>New picks</button></div>${l.length ? grid(l, "x", recCard) : `<p class="status">${recState.err ? esc(recState.err) : recState.busy ? "" : "Press New picks to fill this page."}</p>`}`; }
+    else if (dt === "lists") b = LISTS ? browseListsHTML() : `<p class="status"><span class="dots">Opening the lists</span></p>`;
+    else if (dt === "trend") b = disc.trend?.length ? grid(disc.trend, "t") : `<p class="status">${disc.trend === null || disc.trendBusy ? `<span class="dots">Checking what's trending</span>` : "Couldn't load trending titles right now."}</p>`;
+    else if (dt === "cinema") { if (!cin.list && !cin.busy) loadCinema(); b = cin.list?.length ? grid(cin.list, "c") : `<p class="status">${cin.busy || !cin.list ? `<span class="dots">Finding what's in cinemas</span>` : `Couldn't load that right now. <button class="linkbtn" type="button" data-cinretry>Try again</button>`}</p>`; }
+    else b = `${mine.length ? `<h3 class="sh">On your watchlist</h3><div class="row">${mine.map(m => `<div class="rc">${posterHTML(m.it, { tag: "button", attrs: `type="button" class="pb" data-open="${esc(m.it.id)}"` })}<span class="due">${esc(untilTxt(m.date))}</span><span class="t">${esc(m.it.title)}</span></div>`).join("")}</div><h3 class="sh">Everything else</h3>` : ""}${disc.up?.length ? grid(disc.up, "u", due) : `<p class="status">${disc.up === null || disc.upBusy ? `<span class="dots">Looking ahead</span>` : "Couldn't load upcoming releases right now."}</p>`}`;
+    v.innerHTML = `<div class="sub" role="tablist">${tabs.map(([k, t]) => `<button type="button" role="tab" data-dt="${k}" aria-selected="${dt === k}">${t}</button>`).join("")}</div>${b}`;
+  };
+  browseListsHTML = function(){
+    const mine = blLists(), groups = LGROUPS.filter(g => mine.some(l => l.group === g)); if (!groups.includes(bl.group)) bl.group = groups[0];
+    const inG = mine.filter(l => l.group === bl.group); if (!inG.some(l => l.key === bl.key)) bl.key = inG[0]?.key || "";
+    const all = (bl.q.trim() ? poolSearch(bl.q, bl.type) : (poolList(bl.key) || [])).map((r, i) => [r, i]); disc.list = all.map(x => x[0]);
+    const shown = all.filter(([r]) => passMin(r, disc.min)); if (disc.sort === "imdb") shown.sort((a, b) => (b[0].imdb || 0) - (a[0].imdb || 0)); else if (disc.sort === "new") shown.sort((a, b) => (b[0].year || 0) - (a[0].year || 0));
+    const fresh = shown.filter(([r]) => !findSame(r) || disc.jog);
+    return `<div id="browse"><div class="tbar"><div class="sg3" role="group" aria-label="Type">${[["movie", "Films"], ["tv", "Series"]].map(([k, t]) => `<button type="button" data-bltype="${k}" aria-pressed="${bl.type === k}">${t}</button>`).join("")}</div><button class="fbtn${dopt ? " on" : ""}" type="button" data-dopt aria-expanded="${dopt}">${ICON.filter}<span>Options</span></button></div>
+      ${dopt ? `<div class="fpanel"><div class="fgrid2">${sel("d-sort", "Sort by", [["pop", "List order"], ["imdb", "IMDb rating"], ["new", "Newest"]], disc.sort)}${sel("d-min", "IMDb rating", MINS, String(disc.min))}</div><label class="jog"><input type="checkbox" id="d-jog" ${disc.jog ? "checked" : ""}> <span>Show what's already in my library, with stars to rate</span></label><button class="btn small" type="button" data-bzfrom="${esc(bl.key)}">Swipe through this list</button></div>` : ""}
+      <div class="fgrid2 blsel">${sel("bl-group", "Kind of list", groups.map(g => [g, g]), bl.group)}${sel("bl-key", "List", inG.map(l => [l.key, `${l.title} (${l.ids.length})`]), bl.key)}</div>
+      ${fresh.length ? `<div class="rgrid">${fresh.slice(0, bl.show).map(([r, i]) => rcHTML(r, i, "d")).join("")}</div>${fresh.length > bl.show ? `<div class="qa" style="justify-content:center"><button class="btn" type="button" data-blmore>Show more</button></div>` : ""}` : `<p class="status">You've got everything on this list. Pick another one.</p>`}</div>`;
+  };
+
   // ================= render and navigation =================
   function go(v){
-    view = v;
+    view = v; tsh = null; $("#tsh-root").innerHTML = "";
+    if (v !== "discover" && res.state !== "idle") { searchCtl?.abort(); res.state = "idle"; $("#q").value = ""; renderResults(); }
+    if (v === "together") { tv2.since = togSince(); lsSet("front-row-togseen", Date.now()); tv2.show = 60; if (U() && soc.state === "idle") loadSocial(true); else if (U()) setTimeout(loadShared, 100); }
     document.querySelectorAll(".nav [data-go]").forEach(b => { if (b.dataset.go === v) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current"); });
     closePop(); if (v === "discover") openDiscover();
-    document.querySelectorAll(".nav [data-go]").forEach(b => { if (b.dataset.go === (v === "list" ? "lists" : v === "blitz" ? "seen" : v === "friend" ? "friends" : v === "tv" ? "home" : v === "wrap" ? "stats" : v === "shared" ? "lists" : v)) b.setAttribute("aria-current", "page"); });
+    document.querySelectorAll(".nav [data-go]").forEach(b => { if (b.dataset.go === ({ list: "library", lists: "library", seen: "library", stats: "library", wrap: "library", blitz: "library", friend: "together", friends: "together", shared: "together", tv: "home", tonight: "home" }[v] || v)) b.setAttribute("aria-current", "page"); });
     $("#marquee").classList.toggle("slim", v !== "home"); setTimeout(layBulbs, 0);
     if (v === "home") openHome();
     if (v === "blitz" && !bz.list && !bz.busy) loadBlitz();
     if (v === "friends") loadSocial(); if (v === "blitz" && !LISTS) loadPool();
     document.body.dataset.view = v;
-    ["home","tv","wrap","shared","library","seen","discover","blitz","friends","friend","lists","list","tonight","stats"].forEach(k => $("#view-" + k).hidden = k !== v);
+    ["home","tv","wrap","shared","together","library","seen","discover","blitz","friends","friend","lists","list","tonight","stats"].forEach(k => $("#view-" + k).hidden = k !== v);
     const hv = v === "list" ? "list-" + curList : v === "shared" ? "shared-" + shv.id : v;
     if (location.hash.slice(1) !== hv) history.replaceState(null, "", v === "home" ? location.pathname + location.search : "#" + hv);
     render();
   }
   function render(){
     renderMarquee(); $("#now").hidden = true;
-    if (view === "home") renderHome(); else if (view === "library") renderLibrary(); else if (view === "seen") renderSeen(); else if (view === "discover") renderDiscover(); else if (view === "lists") renderLists(); else if (view === "list") renderListPage(); else if (view === "tonight") renderTonight(); else if (view === "friends") renderFriends(); else if (view === "friend") renderFriend(); else if (view === "blitz") renderBlitz(); else if (view === "tv") renderTvGuide(); else if (view === "wrap") renderWrap(); else if (view === "shared") renderShared(); else renderStats();
+    if (view === "home") renderHome(); else if (view === "library") renderLibrary(); else if (view === "seen") renderSeen(); else if (view === "discover") renderDiscover(); else if (view === "lists") renderLists(); else if (view === "list") renderListPage(); else if (view === "tonight") renderTonight(); else if (view === "friends") renderFriends(); else if (view === "friend") renderFriend(); else if (view === "blitz") renderBlitz(); else if (view === "tv") renderTvGuide(); else if (view === "wrap") renderWrap(); else if (view === "shared") renderShared(); else if (view === "together") renderTogether(); else renderStats();
     if (res.state === "done") renderResults();
-    if (pop) renderPop();
+    if (pop) renderPop(); if (tsh) renderTogSheet(); paintTogDot();
   }
 
   // keep each sideways row scrolled where it was when the page redraws
   // every sideways-scrolling strip (poster rows, list pickers, filter chips, season tabs) keeps its place when the page redraws
-  const HSCROLL = ".row, .blkeys, .chips, .stabs, .tgtabs, .seenfilters, .bigtabs, .gstrip";
+  const HSCROLL = ".row, .blkeys, .chips, .stabs, .tgtabs, .seenfilters, .bigtabs, .gstrip, .fstrip, .sub, .pills";
   function rowKeys(){ const m = new Map(); document.querySelectorAll(HSCROLL).forEach(r => { const box = r.closest("[id]"), cls = r.className.split(" ")[0], all = box ? [...box.querySelectorAll("." + cls)] : []; m.set((box?.id || "") + ":" + cls + ":" + all.indexOf(r), r); }); return m; }
   function keepRows(fn){ return function(...a){ const before = []; rowKeys().forEach((r, k) => { if (r.scrollLeft) before.push([k, r.scrollLeft]); }); const out = fn.apply(this, a); if (before.length) { const now = rowKeys(); before.forEach(([k, x]) => { const r = now.get(k); if (r) r.scrollLeft = x; }); } return out; }; }
-  renderHome = keepRows(renderHome); render = keepRows(render); renderResults = keepRows(renderResults); renderSeen = keepRows(renderSeen); renderDiscover = keepRows(renderDiscover); renderLibrary = keepRows(renderLibrary); rerenderCard = keepRows(rerenderCard); renderTvGuide = keepRows(renderTvGuide); renderStats = keepRows(renderStats);
+  renderHome = keepRows(renderHome); render = keepRows(render); renderResults = keepRows(renderResults); renderSeen = keepRows(renderSeen); renderDiscover = keepRows(renderDiscover); renderLibrary = keepRows(renderLibrary); rerenderCard = keepRows(rerenderCard); renderTvGuide = keepRows(renderTvGuide); renderStats = keepRows(renderStats); renderTogether = keepRows(renderTogether);
 
   // ================= events =================
   $("#search-form").addEventListener("submit", e => { e.preventDefault(); clearTimeout(typeTimer); runSearch($("#q").value); $("#q").blur(); });
@@ -4195,8 +4742,10 @@ alter publication supabase_realtime add table public.${TABLE};`;
   addEventListener("appinstalled", () => { $("#install-btn").hidden = true; toast("Front Row is installed"); });
   function routeHash(){ const h = location.hash.slice(1);
     if (h.startsWith("join=")) { lsSet("front-row-join", decodeURIComponent(h.slice(5)).toLowerCase().replace(/^@/, "")); history.replaceState(null, "", location.pathname + location.search + "#home"); if (view !== "home") go("home"); setTimeout(joinFlow, 600); return true; }
-    if (h.startsWith("shared-")) { shv = { ...shv, id: h.slice(7), tab: "all", pick: null, res: null, addMine: false }; if (view !== "shared") go("shared"); else renderShared(); return true; } if (h.startsWith("list-") && listById(h.slice(5))) { if (view !== "list" || curList !== h.slice(5)) { curList = h.slice(5); go("list"); } return true; } if (["home","tv","wrap","library","seen","discover","blitz","friends","lists","tonight","stats"].includes(h)) { if (h !== view) go(h); return true; } return false; }
+    if (h.startsWith("shared-")) { shv = { ...shv, id: h.slice(7), tab: "all", pick: null, res: null, addMine: false }; if (view !== "shared") go("shared"); else renderShared(); return true; } if (h.startsWith("list-") && listById(h.slice(5))) { if (view !== "list" || curList !== h.slice(5)) { curList = h.slice(5); go("list"); } return true; } if (["home","tv","wrap","together","library","seen","discover","blitz","friends","lists","tonight","stats"].includes(h)) { if (h !== view) go(h); return true; } return false; }
   addEventListener("hashchange", routeHash);
+  document.addEventListener("keydown", e => { if (e.key !== "Escape" || $("#modal-root").innerHTML || pop) return; if (tsh) { tsh = null; $("#tsh-root").innerHTML = ""; } else if (ads) closeAdd(); });
+  setInterval(() => { if (document.visibilityState === "visible" && U() && view === "together" && navigator.onLine) loadShared().catch(() => {}); }, 40000);
   addEventListener("scroll", () => { if (pop && !$("#pop-root .sheet")) closePop(); }, { passive: true });
   addEventListener("resize", () => closePop());
 
@@ -4208,11 +4757,17 @@ alter publication supabase_realtime add table public.${TABLE};`;
     if (t.id === "le-emoji") { le.emoji = t.value.trim().slice(0, 4); paintPreview(); return; }
     if (t.id === "imp-paste" && imp) { imp.paste = t.value; return; }
     if (t.id === "bl-q") { bl.q = t.value; bl.show = 36; clearTimeout(blT); blT = setTimeout(() => { const pos = $("#bl-q")?.selectionStart; renderDiscover(); const n = $("#bl-q"); if (n) { n.focus(); try { n.setSelectionRange(pos, pos); } catch {} } }, 220); return; }
+    if (t.id === "ads-q" && ads) { ads.q = t.value; clearTimeout(adsT); adsT = setTimeout(adsSearch, 130); return; }
     if (t.id === "libq") { libQ = t.value; const pos = t.selectionStart; renderLibrary(); const n = $("#libq"); n.focus(); try { n.setSelectionRange(pos, pos); } catch {} }
   });
   document.addEventListener("change", e => {
     const t = e.target;
     if (t.id === "sort") { sortBy = t.value; renderLibrary(); }
+    if (t.id === "lib-st") { statusF = t.value; if (statusF === "watched" && sortBy === "added") sortBy = "finished"; renderLibrary(); }
+    if (t.id === "lib-g") { libG = t.value; renderLibrary(); }
+    if (t.id === "bl-group") { bl.group = t.value; bl.key = ""; bl.show = 36; renderDiscover(); }
+    if (t.id === "bl-key") { bl.key = t.value; bl.show = 36; renderDiscover(); }
+    if (t.id === "tog-who") { togPick = null; setPrefs({ partner: t.value }); }
     if (t.id === "listsel") { listF = t.value; renderLibrary(); }
     if (t.id === "lpsort") { lpSort = t.value; renderListPage(); }
     if (t.id === "f-fyear" && t.value && $("#f-finished")) $("#f-finished").value = "";
@@ -4243,6 +4798,7 @@ alter publication supabase_realtime add table public.${TABLE};`;
   });
   document.addEventListener("submit", e => {
     const f = e.target;
+    if (f.id === "ads-form") { e.preventDefault(); $("#ads-q").blur(); return; }
     if (f.id === "auth-form") { e.preventDefault(); sync.onSubmit(f); return; }
     if (f.id === "le-form") { e.preventDefault(); saveListEditor(); }
     if (f.id === "sh-form") { e.preventDefault(); const q = $("#sh-q").value.trim(); if (q) shSearch(q); return; }
@@ -4266,8 +4822,9 @@ alter publication supabase_realtime add table public.${TABLE};`;
   });
   document.addEventListener("keydown", e => { if (view !== "wrap" || $("#modal-root").innerHTML) return; if (e.key === "ArrowRight" || e.key === "ArrowLeft") { const n = document.querySelectorAll(".wbars i").length; wr.i = Math.max(0, Math.min(n - 1, wr.i + (e.key === "ArrowRight" ? 1 : -1))); renderWrap(); } });
   document.addEventListener("click", async e => {
-    const t = e.target.closest("button,a,[data-scrim],[data-popclose],#drop");
+    const t = e.target.closest("button,a,[data-scrim],[data-popclose],#drop,[data-tshclose],[data-addclose]");
     if (!t) return;
+    if (t.classList.contains("bsheet") && e.target !== t) return;
     const D = t.dataset;
     if (t.matches("[data-scrim]")) { if (e.target === t) { if (pp) closePicker(); else closeModal(); } return; }
     if (pop && !t.closest("#pop-root") && !D.listpop) closePop();
@@ -4291,7 +4848,7 @@ alter publication supabase_realtime add table public.${TABLE};`;
       upsert({ ...it, rating: n }, n ? `${it.title}: ${starTxt(n)}` : "Rating cleared");
       if (pop) renderPop(); if (res.state === "done") renderResults(); return;
     }
-    if (D.quickseen) { const it = items().find(x => x.id === D.quickseen); if (it) upsert(withStatus(it, "watched"), `✓ ${it.title} is in Seen it. Tap the stars to rate it.`, true); return; }
+    if (D.quickseen) { const it = items().find(x => x.id === D.quickseen); if (it) upsert(withStatus(it, "watched"), `${it.title} is in your Seen`, true); return; }
     if (D.quickwatch) { const it = items().find(x => x.id === D.quickwatch); if (it) upsert(withStatus(it, "watching"), `Watching ${it.title}`, true); return; }
     if (D.fav) { const it = items().find(x => x.id === D.fav); if (it) upsert({ ...it, fav: !it.fav }, it.fav ? "Removed from favourites" : `♥ ${it.title}`); return; }
     if (t.tagName === "A") return;
@@ -4299,7 +4856,7 @@ alter publication supabase_realtime add table public.${TABLE};`;
     if (await sync.onClick(t)) return;
     if (D.copy) return copy(D.copy, "Address copied");
     if (D.seeall) { if (D.seeall === "watching") { statusF = "watching"; typeF = "all"; } else { statusF = "want"; typeF = D.seeall; lsSet(LS_TYPE, typeF); } go("library"); scrollTo({ top: 0 }); return; }
-    if (D.go) { go(D.go); if (D.go === "home" && t.classList.contains("brand")) scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" }); return; }
+    if (D.go) { if (t.closest(".modal")) closeModal(); if (view !== D.go) scrollTo({ top: 0 }); go(D.go); if (D.go === "home" && t.classList.contains("brand")) scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" }); return; }
     if (D.themeSet) { applyTheme(D.themeSet); document.querySelectorAll("[data-theme-set]").forEach(b => b.setAttribute("aria-pressed", b.dataset.themeSet === D.themeSet)); return; }
     if (t.id === "s-backup") return downloadBackup();
     if (D.fnsetup !== undefined) { closeModal(); openSettings(); setTimeout(() => $("#fn-box")?.scrollIntoView({ block: "start" }), 50); return; }
@@ -4310,15 +4867,44 @@ alter publication supabase_realtime add table public.${TABLE};`;
     if (t.id === "s-restore") return openRestore();
     if (t.id === "bk-file") return $("#restore-file").click();
     if (t.id === "bk-load") return restore($("#bk-text").value);
-    if (D.q) return runSearch(D.q);
+    if (D.q) return openAdd("", D.q);
     if (D.clear !== undefined) { searchCtl?.abort(); res = { q: "", items: [], person: null, works: null, state: "idle" }; $("#q").value = ""; addMode = "want"; $("#q").placeholder = "Find a movie, show, director or actor…"; renderResults(); return; }
     if (D.manualQ !== undefined) { const al = autoList(); return openCard({ id: newId(), title: res.q.replace(/https?:\S+/g, "").trim(), type: "movie", status: addMode, lists: al ? [al] : [] }, { isNew: true, editOpen: true }); }
     if (D.preview) { const r = resultAt(D.preview); if (!r) return; closePop(); const have = findSame(r); closeModal(); if (have) return openCard(have); const al = autoList(); return openCard({ id: newId(), ...r, status: addMode, lists: al ? [al] : [] }, { isNew: true }); }
-    if (D.add) { const r = resultAt(D.add); if (t.closest(".modal")) { closeModal(); } if (D.quiet && r && !findSame(r)) { const it = addFrom(r, D.st, {}, true); renderResults(); return; } return addResult(r, D.st); }
+    if (D.add) { const r = resultAt(D.add); if (t.closest(".modal")) { closeModal(); } if (D.quiet && r && !findSame(r)) { const it = addFrom(r, D.st, {}, true); if (view !== "discover") render(); renderResults(); return; } return addResult(r, D.st); }
     if (D.open) { const it = items().find(x => x.id === D.open); if (it) { closeModal(); openCard(it); } return; }
     if (D.ep) return plusEp(D.ep, t);
+    if (D.addopen !== undefined) return openAdd(D.addopen);
+    if (D.addclose !== undefined) return closeAdd();
+    if (D.adsdest) { ads.dest = D.adsdest; ads.ideas = null; lsSet("front-row-adddest", ads.dest); return paintAdd(); }
+    if (D.adsadd) return adsToggle(Number(D.adsadd));
+    if (D.adsopen) { const r = ads.res[Number(D.adsopen)], have = r && findSame(r); if (!r) return; return have ? openCard(have) : openCard({ id: newId(), ...r, status: "want", lists: [] }, { isNew: true }); }
+    if (D.adsfull !== undefined) { const q = ads.q; closeAdd(); go("discover"); $("#q").value = q; return runSearch(q); }
+    if (D.adshand !== undefined) { const q = ads.q; closeAdd(); return openCard({ id: newId(), title: q.replace(/https?:\S+/g, "").trim(), type: "movie", status: "want", lists: [] }, { isNew: true, editOpen: true }); }
+    if (D.tog) { tsh = { k: D.tog }; return renderTogSheet(); }
+    if (D.tshclose !== undefined) { tsh = null; $("#tsh-root").innerHTML = ""; return render(); }
+    if (D.tshundo !== undefined) { tsh = null; $("#tsh-root").innerHTML = ""; togWatched.undo?.(); return toast("Put back on your list"); }
+    if (D.togv) { const val = Number(D.togv), me = meId(), cur = togFind(D.k)?.v?.[me], set = cur === val ? 0 : val; await togMutate(D.k, x => { x.v = { ...x.v }; if (set) x.v[me] = set; else delete x.v[me]; }); const x = togFind(D.k); if (set === 1 && x && togBoth(x)) toast(`It's a match! You both want ${x.t} 💞`); return; }
+    if (D.togw) return togWatched(D.togw, !!D.both);
+    if (D.togstart) return togStart(D.togstart);
+    if (D.togep) { const x = togFind(D.togep); if (!x) return; const it = libFrom(x, "watching", { season: num(x.s) || 1, episode: num(x.e), paused: false }); return it && plusEp(it.id, t); }
+    if (D.togagain) { tsh = null; $("#tsh-root").innerHTML = ""; return togMutate(D.togagain, x => { x.w = {}; delete x.wb; delete x.st; }, "Back on your list"); }
+    if (D.togdel) { const k = D.togdel, keep = pairLists().map(l => [l.id, (l.data?.items || []).find(x => x.k === k)]).filter(a => a[1]); tsh = null; $("#tsh-root").innerHTML = ""; const r = fromShelf(keep[0][1]); await dropShared("us", r); return toast(`Removed ${r.title}`, () => keep.forEach(([id, x]) => shMutate(id, d => { d.items = d.items || []; if (!d.items.some(y => y.k === k)) d.items.unshift(x); return d; }))); }
+    if (D.togdetail) { const x = togFind(D.togdetail); tsh = null; $("#tsh-root").innerHTML = ""; if (!x) return; const r = fromShelf(x), have = findSame(r); return have ? openCard(have) : openCard({ id: newId(), ...r, status: "want", lists: [] }, { isNew: true }); }
+    if (D.togtab) { tv2.tab = D.togtab; tv2.show = 60; return renderTogether(); }
+    if (D.togf !== undefined) { tv2.f = D.togf; tv2.show = 60; return renderTogether(); }
+    if (D.togmore !== undefined) { tv2.show += 60; return renderTogether(); }
+    if (D.togpickone !== undefined) { const o = togOpen(), b = o.filter(togBoth), ok = o.filter(x => !togNo(x)), pool = b.length > 1 || (b.length && b[0].k !== togPick) ? b : ok.length ? ok : o, l = pool.filter(x => x.k !== togPick); togPick = (l.length ? l : pool)[Math.floor(Math.random() * (l.length || pool.length))]?.k || null; if (view !== "together") go("together"); else renderTogether(); return; }
+    if (D.norate) { lsSet("front-row-norate", [...lsGet("front-row-norate", []), D.norate]); return renderTogether(); }
+    if (D.stagenext !== undefined) { stageI++; return renderHome(); }
+    if (D.fopen) { fopen[D.fopen] = !fopen[D.fopen]; render(); if (fopen[D.fopen] && innerWidth > 760) $(D.fopen === "seen" ? "#sn-q" : "#libq")?.focus(); return; }
+    if (D.fclear) { if (D.fclear === "seen") { sn.genre = ""; sn.rf = ""; sn.min = ""; sn.q = ""; } else { statusF = "want"; listF = ""; libMin = ""; libG = ""; libSvc = false; libQ = ""; } return render(); }
+    if (D.dt) { dt = D.dt; lsSet("front-row-dt", dt); if (view !== "discover") { go("discover"); scrollTo({ top: 0 }); } else renderDiscover(); return; }
+    if (D.dopt !== undefined) { dopt = !dopt; return renderDiscover(); }
+    if (D.syncopen !== undefined) { closeModal(); return sync.open(); }
+    if (D.popus !== undefined || D.cardus !== undefined) { const o = D.cardus !== undefined ? draft : (() => { const { it, r } = popTarget(pop.key); return it || r; })(); if (!o) return; const x = togFind(shKey(o)); if (x && !togSeen(x) && x.v?.[meId()] === 1) { await dropShared("us", o); toast(`Taken off your list with ${pName()}`); } else await addShared("us", o); if (pop) renderPop(); if (D.cardus !== undefined && draft) rerenderCard(); return; }
     if (D.stopnew !== undefined) return openStop(null);
-    if (D.openshared) { shv = { ...shv, id: D.openshared, tab: "all", pick: null, res: null, addMine: false, q: "" }; go("shared"); scrollTo({ top: 0 }); return; }
+    if (D.openshared) { lsSet("front-row-sback", view === "lists" ? "lists" : "together"); shv = { ...shv, id: D.openshared, tab: "all", pick: null, res: null, addMine: false, q: "" }; go("shared"); scrollTo({ top: 0 }); return; }
     if (D.shtab) { shv.tab = D.shtab; return renderShared(); }
     if (D.shretry !== undefined) { shr.state = "idle"; return loadShared(); }
     if (D.copyshared !== undefined) { try { const sql = await fetch("supabase/shared.sql").then(r => r.text()); await navigator.clipboard.writeText(sql); toast("Shared lists setup copied"); } catch { toast("Couldn't copy. Open supabase/shared.sql on GitHub."); } return; }
@@ -4350,7 +4936,7 @@ alter publication supabase_realtime add table public.${TABLE};`;
       const good = its.filter(x => mem.every(u => x.v?.[u] === 1)), ok = its.filter(x => !mem.some(u => x.v?.[u] === -1)), from = (good.length ? good : ok.length ? ok : its).filter(x => x.k !== shv.pick);
       shv.pick = (from.length ? from : its)[Math.floor(Math.random() * Math.max(1, (from.length ? from : its).length))]?.k || null; renderShared(); scrollTo({ top: 0, behavior: "smooth" }); return; }
     if (D.shnopick !== undefined) { shv.pick = null; return renderShared(); }
-    if (D.flist) { fv = { id: D.flist, tab: "lists" }; go("friend"); setTimeout(() => $("#fl-" + CSS.escape(D.lid))?.scrollIntoView({ behavior: "smooth" }), 80); return; }
+    if (D.flist && D.lid) { fv = { id: D.flist, tab: "lists" }; go("friend"); setTimeout(() => $("#fl-" + CSS.escape(D.lid))?.scrollIntoView({ behavior: "smooth" }), 80); return; }
     if (D.togpick) { const sh = soc.shelves[D.togpick], mine = new Map(items().filter(x => x.status === "want").map(x => [shKey(x), x])), both = (sh?.items || []).filter(x => x.st === "want" && mine.has(shKey(x))); const x = both[Math.floor(Math.random() * both.length)]; if (x) openCard(mine.get(shKey(x)), { hint: "🎲 Tonight's pick: you both want to watch it" }); return; }
     if (D.tvg) { tg.tab = D.tvg; if (view !== "tv") { go("tv"); scrollTo({ top: 0 }); } else renderTvGuide(); if (!newEps.at && !newEps.busy) checkNewEpisodes(); return; }
     if (D.wrap) { wr = { year: Number(D.wrap), i: 0 }; go("wrap"); scrollTo({ top: 0 }); return; }
@@ -4394,7 +4980,7 @@ alter publication supabase_realtime add table public.${TABLE};`;
     if (D.unlistitem) { const it = items().find(x => x.id === D.unlistitem), l = listById(D.lid); if (it && l) upsert(setMember(it, l.id, false), `Removed from ${l.name}`, true); return; }
     if (D.pickfrom) { closeModal(); tn.from = D.pickfrom; tn.pick = null; go("tonight"); drawPick(); renderTonight(); return; }
     if (D.snt) { sn.type = D.snt; typeF = D.snt; lsSet(LS_TYPE, D.snt); return renderSeen(); }
-    if (D.seenmode !== undefined) { addMode = "watched"; scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" }); setTimeout(() => $("#q").focus(), 250); $("#q").placeholder = "What have you already seen?"; if (res.state === "done") renderResults(); toast("Search for anything you've seen. It goes straight into Seen it."); return; }
+    if (D.seenmode !== undefined) return openAdd("watched");
     if (D.seenoff !== undefined) { addMode = "want"; disc.jog = false; $("#q").placeholder = "Find a movie, show, director or actor…"; return renderResults(); }
     if (D.bzset) { bz.set = D.bzset; bzSkipped.clear(); return loadBlitz(); }
     if (D.bzmode) { bz.mode = D.bzmode; bz.rating = null; return renderBlitz(); }
@@ -4412,7 +4998,7 @@ alter publication supabase_realtime add table public.${TABLE};`;
     if (D.dgenre !== undefined) { disc.genre = D.dgenre; return browse(); }
     if (D.ddec !== undefined) { disc.decade = D.ddec; return browse(); }
     if (D.dretry !== undefined) return browse();
-    if (D.browseJog !== undefined) { if (view !== "discover") go("discover"); disc.jog = true; addMode = "watched"; disc.genre = ""; disc.decade = ""; disc.type = "movie"; browse(); renderDiscover(); $("#browse")?.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth" }); return; }
+    if (D.browseJog !== undefined) { dt = "lists"; if (view !== "discover") go("discover"); disc.jog = true; addMode = "watched"; disc.genre = ""; disc.decade = ""; disc.type = "movie"; browse(); renderDiscover(); $("#browse")?.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth" }); return; }
     if (D.bltype) { bl.type = D.bltype; lsSet("front-row-bltype", bl.type); bl.show = 36; return renderDiscover(); }
     if (D.blgroup) { bl.group = D.blgroup; bl.key = ""; bl.show = 36; return renderDiscover(); }
     if (D.blkey) { bl.key = D.blkey; bl.show = 36; return renderDiscover(); }
@@ -4511,6 +5097,7 @@ alter publication supabase_realtime add table public.${TABLE};`;
   // ================= start =================
   if (!routeHash()) go("home");
   sync.paint();
+  { const sp = new URLSearchParams(location.search), txt = [sp.get("url"), sp.get("text"), sp.get("title")].filter(Boolean).join(" "); if (sp.has("share") && txt) { const tt = (txt.match(/tt\d{6,}/) || [])[0]; history.replaceState(null, "", location.pathname); setTimeout(() => openAdd("", tt ? `https://www.imdb.com/title/${tt}/` : (sp.get("title") || txt).replace(/https?:\S+/g, "").replace(/[-|–].*$/, "").trim()), 1900); } }
   if (navigator.onLine) loadPool();
   setTimeout(() => { try { upgradeLooks(); } catch {} }, 1200);
   addEventListener("load", () => {
