@@ -36,6 +36,11 @@ What's in this folder
   Here, press "Restore a backup", paste it and press Restore.
   Posters and details are then looked up for every title.
 
+WHAT'S INSIDE (v3.1)
+- IMDb ratings on every title again, shared lists and the cinema screen included.
+- Statistics: tickets on Home, totals on Watchlist and Seen, a sectioned Stats page with a year
+  picker and IMDb numbers, and "Our stats" on the Together page.
+
 WHAT'S INSIDE (v3.0)
 - Home is a small cinema: tonight's pick on the screen, you and your partner in the front row.
 - Five places: Home, Library (Watchlist, Seen, Lists, Stats), Add, Together, Discover.
